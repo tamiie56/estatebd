@@ -1,0 +1,39 @@
+import { createContext, useContext, useEffect, useState, ReactNode } from 'react'
+import { seed, EstateData, Role, User } from '../data/seed'
+const KEY = 'estatebd:v1'
+type State = EstateData & { sessionId: string | null }
+const load = (): State => {
+  try { const raw = localStorage.getItem(KEY); if (raw) return JSON.parse(raw) } catch { /* use seed */ }
+  return { ...seed, sessionId: null }
+}
+const log = (s: State, user: string, action: string): State =>
+  ({ ...s, auditLogs: [{ at: new Date().toISOString(), user, action }, ...s.auditLogs].slice(0, 100) })
+function useStore() {
+  const [state, setState] = useState<State>(load)
+  useEffect(() => { try { localStorage.setItem(KEY, JSON.stringify(state)) } catch { /* storage full */ } }, [state])
+  const user = state.users.find(u => u.id === state.sessionId) ?? null
+  const start = (u: User, action: string) => setState(s => log({ ...s, sessionId: u.id }, u.name, action))
+  return {
+    state, user, setState,
+    login(email: string, password: string) {
+      const u = state.users.find(x => x.email === email.trim().toLowerCase() && x.password === password)
+      if (u) start(u, 'Signed in')
+      return u
+    },
+    signup(name: string, email: string, password: string) {
+      const mail = email.trim().toLowerCase()
+      if (state.users.some(x => x.email === mail)) return null
+      const u: User = { id: 'u' + Date.now(), name, email: mail, password, role: 'CLIENT' }
+      setState(s => log({ ...s, users: [...s.users, u], sessionId: u.id }, name, 'Signed up'))
+      return u
+    },
+    switchRole(role: Role) { const u = state.users.find(x => x.role === role); if (u) start(u, 'Demo role switch') },
+    logout() { setState(s => ({ ...s, sessionId: null })) },
+    reset() { setState({ ...seed, sessionId: null }) },
+  }
+}
+const Ctx = createContext<ReturnType<typeof useStore> | null>(null)
+export const EstateProvider = ({ children }: { children: ReactNode }) => <Ctx.Provider value={useStore()}>{children}</Ctx.Provider>
+export const useEstate = () => useContext(Ctx)!
+export const bdt = (n: number) => '৳' + n.toLocaleString('en-IN')
+export const home: Record<Role, string> = { ADMIN:'/admin', SALES:'/sales', ACCOUNTS:'/accounts', ENGINEER:'/engineer', PROPERTY_MANAGER:'/property-manager', CLIENT:'/client' }

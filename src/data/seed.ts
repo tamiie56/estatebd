@@ -1,0 +1,45 @@
+export type Role = 'ADMIN'|'SALES'|'ACCOUNTS'|'ENGINEER'|'PROPERTY_MANAGER'|'CLIENT'
+export type UnitStatus = 'AVAILABLE'|'TEMP_LOCKED'|'BOOKED'|'SOLD'|'LANDOWNER_SHARE'
+export interface User { id:string; name:string; email:string; password:string; role:Role }
+export interface Unit { id:string; projectId:string; tower:string; floor:number; size:number; bedrooms:number; facing:string; pricePerSqft:number; parking:number; status:UnitStatus }
+const projects = [
+  { id:'p1', name:'Meghna Residential Tower', type:'Residential Tower', location:'Bashundhara R/A, Dhaka', towers:['A','B'], floors:8, rate:9500, size:1450, beds:3 },
+  { id:'p2', name:'Gulshan Lakeview Condo', type:'Luxury Condo', location:'Gulshan 2, Dhaka', towers:['A'], floors:10, rate:22000, size:2800, beds:4 },
+  { id:'p3', name:'Agrabad Trade Plaza', type:'Commercial Plaza', location:'Agrabad, Chattogram', towers:['A'], floors:9, rate:14000, size:1200, beds:0 },
+]
+const cycle: UnitStatus[] = ['AVAILABLE','SOLD','AVAILABLE','BOOKED','LANDOWNER_SHARE','AVAILABLE','TEMP_LOCKED']
+const units: Unit[] = projects.flatMap(p => p.towers.flatMap(tower => Array.from({length:p.floors}, (_,f) =>
+  [0,1].map((i): Unit => ({ id:`${p.id}-${tower}-${f+1}0${i+1}`, projectId:p.id, tower, floor:f+1, size:p.size+i*150,
+    bedrooms:p.beds, facing:i?'North':'South', pricePerSqft:p.rate+f*100, parking:p.beds>3?2:1, status:cycle[(f*2+i)%cycle.length] }))).flat()))
+const u = (id:string,name:string,email:string,role:Role): User => ({ id,name,email,role,password:'demo123' })
+export const seed = {
+  users: [u('u1','Rafiq Ahmed','admin@estatebd.com','ADMIN'), u('u2','Nusrat Jahan','sales@estatebd.com','SALES'),
+    u('u3','Kamal Hossain','accounts@estatebd.com','ACCOUNTS'), u('u4','Tanvir Islam','engineer@estatebd.com','ENGINEER'),
+    u('u5','Sadia Karim','manager@estatebd.com','PROPERTY_MANAGER'), u('u6','Mahmud Hasan','client@estatebd.com','CLIENT')],
+  projects, units,
+  landRecords: [
+    { projectId:'p1', mouza:'Joar Sahara', dag:'1204', khatiyan:'587', landownerShare:45, developerShare:55 },
+    { projectId:'p2', mouza:'Gulshan', dag:'88', khatiyan:'112', landownerShare:50, developerShare:50 },
+    { projectId:'p3', mouza:'Agrabad', dag:'3321', khatiyan:'940', landownerShare:40, developerShare:60 }],
+  leads: [
+    { name:'Farhana Akter', phone:'01711-000111', interest:'p1', stage:'Site Visit', budget:15000000 },
+    { name:'Imran Chowdhury', phone:'01819-000222', interest:'p2', stage:'Negotiation', budget:65000000 },
+    { name:'Shahin Alam', phone:'01912-000333', interest:'p3', stage:'New', budget:18000000 }],
+  bookings: [{ id:'b1', clientId:'u6', unitId:'p1-A-202', total:15360000, bookingMoney:1500000, date:'2026-03-10' }],
+  installments: [
+    { bookingId:'b1', no:1, due:'2026-06-10', amount:1155000, status:'PAID' },
+    { bookingId:'b1', no:2, due:'2026-09-10', amount:1155000, status:'PAID' },
+    { bookingId:'b1', no:3, due:'2026-12-10', amount:1155000, status:'OVERDUE' },
+    { bookingId:'b1', no:4, due:'2027-03-10', amount:1155000, status:'UPCOMING' }],
+  pdcs: [{ bookingId:'b1', bank:'BRAC Bank', chequeNo:'004521', date:'2027-03-10', amount:1155000, status:'HELD' }],
+  boq: [{ projectId:'p1', head:'RCC Structure', budget:85000000, spent:61000000 }, { projectId:'p2', head:'Finishing', budget:42000000, spent:9000000 }],
+  requisitions: [{ id:'MR-101', projectId:'p1', item:'60 Grade Rod', qty:'25 ton', status:'PENDING' }],
+  purchaseOrders: [{ id:'PO-55', supplier:'BSRM', item:'60 Grade Rod', amount:2375000, status:'ISSUED' }],
+  contractorBills: [{ contractor:'Padma Builders', raBill:'RA-04', projectId:'p1', amount:3200000, status:'SUBMITTED' }],
+  siteLogs: [{ date:'2026-12-24', projectId:'p1', note:'7th floor slab casting completed', progress:68 }],
+  rentals: [{ tenant:'Arif Traders', unitId:'p3-A-101', leaseEnd:'2027-12-31', rent:95000, serviceCharge:8000, status:'DUE' }],
+  handovers: [{ unitId:'p1-A-202', electrical:'OK', plumbing:'Pending', paint:'Pending' }],
+  tickets: [{ id:'T-12', unitId:'p1-A-202', issue:'Water seepage in bathroom', priority:'High', status:'OPEN' }],
+  auditLogs: [{ at:'2026-12-27T00:00:00Z', user:'System', action:'Demo data created' }],
+}
+export type EstateData = typeof seed
