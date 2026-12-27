@@ -50,6 +50,12 @@ export const seed = {
   receipts: <{ id:string; bookingId:string; no:number; amount:number; lateFee:number; method:string; ref:string; date:string }[]>[],
   refunds: <{ bookingId:string; paidAmount:number; deductionAmount:number; refundAmount:number; date:string }[]>[],
   expenses: [{ projectId:'p1', category:'Materials', amount:2375000, date:'2026-11-15', note:'Steel rod' }, { projectId:'p1', category:'Labor', amount:900000, date:'2026-12-05', note:'Casting crew' }],
+  materials: [['Cement','bag',42000,540],['Rod','ton',850,95000],['Sand','cft',120000,60],['Brick','pcs',900000,12],['Tiles','sft',95000,110]].map(m => ({ projectId:'p1', material:m[0] as string, uom:m[1] as string, budgetQty:m[2] as number, rate:m[3] as number })),
+  materialOrders: [{ id:'MR-201', projectId:'p1', material:'Rod', qty:25, status:'RECEIVED', overBudget:'No', supplier:'BSRM', amount:2375000 }],
+  siteUpdates: [{ id:'S1', projectId:'p1', date:'2026-12-24', phase:'Structure', progress:68, note:'7th floor slab casting completed', photo:'' }],
+  handoverList: <{ unitId:string; keys:string; meters:string; finishing:string; signedOn:string; deedCost:number; deedPaid:number }[]>[],
+  leases: [{ id:'LS1', unitId:'p3-A-101', tenant:'Arif Traders', phone:'01711-000444', start:'2026-01-01', end:'2027-12-31', deposit:300000, rent:95000, serviceCharge:8000 }],
+  rentBills: <{ leaseId:string; month:string; rentAmount:number; serviceCharge:number; status:string }[]>[],
   auditLogs: [{ at:'2026-12-27T00:00:00Z', user:'System', action:'Demo data created' }],
 }
 export type EstateData = typeof seed

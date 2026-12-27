@@ -13,7 +13,7 @@ export default function Settings() {
   const restore = async (file?: File) => {
     if (!file) return
     try {
-      const d = { holds: [], targets: [], receipts: [], refunds: [], expenses: [], ...JSON.parse(await file.text()) }
+      const d = { holds: [], targets: [], receipts: [], refunds: [], expenses: [], materials: [], materialOrders: [], siteUpdates: [], handoverList: [], leases: [], rentBills: [], ...JSON.parse(await file.text()) }
       const lists = Object.entries(s).filter(([, v]) => Array.isArray(v)).map(([k]) => k)
       if (!lists.every(k => Array.isArray(d[k])) || !d.company || !d.users.some((u: { role: string }) => u.role === 'ADMIN')) throw 0
       if (confirm('Replace all current data with this backup?')) setState({ ...d, sessionId: d.users.find((u: { role: string }) => u.role === 'ADMIN').id })

@@ -1,4 +1,5 @@
 import { useEstate, bdt, unitPrice } from '../../context/EstateContext'
+import Approvals from './Approvals'
 import DataTable from '../../components/DataTable'
 function Bars({ title, data }: { title: string; data: [string, number][] }) {
   const max = Math.max(1, ...data.map(d => d[1]))
@@ -23,6 +24,7 @@ export default function Dashboard() {
       <Bars title="Sales value by project" data={s.projects.map(p => [p.name, value(p.id)])} />
       <Bars title="Collection position" data={[['Booking money', booking], ['Installments paid', paid], ['Overdue', overdue], ['Not yet due', sum(unpaid.filter(i => i.due >= today).map(i => i.amount))]]} />
     </div>
+    <Approvals />
     <DataTable title="Recent activity" rows={s.auditLogs.slice(0, 8)} />
   </>)
 }
