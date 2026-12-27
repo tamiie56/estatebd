@@ -25,7 +25,7 @@ export default function Home() {
       <Cover src={hero} className="absolute inset-0 h-full" />
       <div className="absolute inset-0 bg-gradient-to-r from-night/90 via-night/60 to-night/20" />
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="relative mx-auto max-w-6xl px-4 py-24 lg:py-36">
-        <h1 className="max-w-2xl text-4xl font-extrabold sm:text-6xl">{t('Homes and workplaces, built to be handed over')}</h1>
+        <h1 className="max-w-3xl text-4xl font-extrabold sm:text-6xl">{t('Homes and workplaces, built to be handed over')}</h1>
         <p className="mt-4 text-lg">{t('Explore our projects in Dhaka and Chattogram.')}</p>
         <form key={q.toString()} onSubmit={e => { e.preventDefault(); const f = new FormData(e.currentTarget); nav(`/?${new URLSearchParams(f as unknown as Record<string, string>)}#projects`) }}
           className="mt-8 grid gap-3 rounded-lg bg-white p-4 text-ink sm:grid-cols-2 lg:grid-cols-5">
@@ -52,16 +52,16 @@ export default function Home() {
         </article>)}
       </div>
     </section>
-    <section className="bg-ice px-4 py-16"><div className="mx-auto max-w-6xl">
+    <section className="bg-ice py-16"><div className="mx-auto max-w-6xl px-4">
       <h2 className="mb-8 text-3xl font-extrabold">From first visit to your keys</h2>
       <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">{[['Visit the site', 'See the location, the building and the available units in person.'], ['Book your unit', 'Pay the booking money and receive your allotment letter.'], ['Pay in installments', 'Follow your schedule and receipts in the client portal.'], ['Take handover', 'Check the finishing, collect the keys and complete registration.']].map(([title, text], i) =>
         <li key={title} className="border-t-4 border-growth pt-4"><h3 className="text-lg font-bold text-brand">{i + 1}. {title}</h3><p className="mt-2 text-sm text-slate-600">{text}</p></li>)}</ol>
     </div></section>
     <section className="grid bg-night text-white md:grid-cols-2">
-      <Cover src={landPhoto} className="h-72 md:h-full" />
-      <div className="p-8 md:p-16"><h2 className="text-3xl font-extrabold">Own land? Build it with us</h2><p className="my-4 text-slate-300">Share your plot details and we will discuss a joint venture based on your land documents.</p><Link to="/landowner" className="btn inline-block">Send land details</Link></div>
+      <Cover src={landPhoto} className="h-72 md:h-[26rem]" />
+      <div className="flex flex-col items-start justify-center p-8 md:p-16"><h2 className="text-3xl font-extrabold">Own land? Build it with us</h2><p className="my-4 text-slate-300">Share your plot details and we will discuss a joint venture based on your land documents.</p><Link to="/landowner" className="btn inline-block">Send land details</Link></div>
     </section>
-    <section id="visit" className="scroll-mt-24 px-4 py-16"><div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-2">
+    <section id="visit" className="scroll-mt-24 py-16"><div className="mx-auto grid max-w-6xl items-center gap-10 px-4 md:grid-cols-2">
       <Cover src={visitPhoto} className="h-80 rounded-xl" />
       <div><h2 className="mb-2 text-3xl font-extrabold">{t('Book a visit')}</h2><p className="mb-6 text-slate-600">Leave your number and our sales team will arrange a time.</p><LeadForm interest="General" /></div>
     </div></section>

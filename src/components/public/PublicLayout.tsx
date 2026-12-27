@@ -39,13 +39,13 @@ export default function PublicLayout() {
       {help && <div className="flex flex-col rounded-lg border bg-white p-2 text-sm shadow-xl">{[['Search Ready Flats','/?status=Ready#projects'],['EMI Calculator','/projects/p1#emi'],['Book a Site Visit','/#visit'],['Landowner / JV Inquiry','/landowner'],['Contact Sales','/#contact']].map(([l, to]) => <Link key={l} to={to} onClick={() => setHelp(false)} className="rounded px-3 py-2 hover:bg-brand/10">{t(l)}</Link>)}</div>}
       <button className="btn shadow-lg" aria-expanded={help} onClick={() => setHelp(!help)}>{t('Quick help')}</button>
     </div>}
-    <footer id="contact" className="bg-night px-4 pb-24 pt-12 text-sm text-slate-300">
-      <div className="mx-auto grid max-w-6xl gap-8 sm:grid-cols-3">
+    <footer id="contact" className="bg-night pb-24 pt-12 text-sm text-slate-300">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:grid-cols-3">
         <div><p className="text-xl font-extrabold text-white">Estate<span className="text-growth">BD</span></p><p>Find • Manage • Own</p></div>
         <div className="flex flex-col gap-2"><b className="text-white">Explore</b>{links.slice(1, 5).map(([l, to]) => <Link key={l} to={to}>{l}</Link>)}</div>
         <address className="flex flex-col gap-2 not-italic"><b className="text-white">Contact</b><span>{company.address}</span><span>{company.phone}</span><span>{company.email}</span></address>
       </div>
-      <p className="mx-auto mt-8 flex max-w-6xl justify-between border-t border-white/10 pt-4 text-slate-500"><span>© 2026 EstateBD</span><Link to="/auth">Staff Portal</Link></p>
+      <p className="mx-auto mt-8 flex max-w-6xl justify-between border-t border-white/10 px-4 pt-4 text-slate-500"><span>© 2026 EstateBD</span><Link to="/auth">Staff Portal</Link></p>
     </footer>
   </div>)
 }
