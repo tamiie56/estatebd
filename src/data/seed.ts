@@ -56,6 +56,14 @@ export const seed = {
   handoverList: <{ unitId:string; keys:string; meters:string; finishing:string; signedOn:string; deedCost:number; deedPaid:number }[]>[],
   leases: [{ id:'LS1', unitId:'p3-A-101', tenant:'Arif Traders', phone:'01711-000444', start:'2026-01-01', end:'2027-12-31', deposit:300000, rent:95000, serviceCharge:8000 }],
   rentBills: <{ leaseId:string; month:string; rentAmount:number; serviceCharge:number; status:string }[]>[],
+  approvals: [{ projectId:'p1', kind:'RAJUK Plan Pass', refNo:'RJ-2241', expiry:'2028-03-01', status:'APPROVED' }, { projectId:'p1', kind:'Fire License', refNo:'FS-118', expiry:'2027-01-31', status:'APPROVED' }, { projectId:'p3', kind:'DoE Clearance', refNo:'Applied', expiry:'2027-06-30', status:'PENDING' }],
+  deeds: <{ unitId:string; deedAmount:number; stampDutyAmount:number; regFeeAmount:number; registryDate:string; mutation:string; delivery:string }[]>[],
+  salaries: [{ userId:'u2', basicAmount:45000 }, { userId:'u3', basicAmount:50000 }],
+  attendance: <{ userId:string; date:string; status:string }[]>[],
+  leaves: <{ id:string; userId:string; from:string; to:string; reason:string; status:string }[]>[],
+  labor: <{ projectId:string; date:string; worker:string; trade:string; days:number; wageAmount:number }[]>[],
+  suppliers: [{ name:'BSRM', category:'Rod', phone:'01700-000555' }, { name:'Shah Cement', category:'Cement', phone:'01700-000666' }],
+  supplierPayments: [{ supplier:'BSRM', paidAmount:2375000, date:'2026-11-15', ref:'BT-901' }],
   auditLogs: [{ at:'2026-12-27T00:00:00Z', user:'System', action:'Demo data created' }],
 }
 export type EstateData = typeof seed

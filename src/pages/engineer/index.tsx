@@ -1,5 +1,7 @@
 import { FormEvent, useState } from 'react'
 import { useEstate, bdt } from '../../context/EstateContext'
+import { NavLink, Route, Routes } from 'react-router-dom'
+import Suppliers from '../../components/Suppliers'
 import DataTable from '../../components/DataTable'
 import Form from '../admin/Form'
 const shrink = async (file: File) => {
@@ -9,7 +11,7 @@ const shrink = async (file: File) => {
   c.getContext('2d')!.drawImage(img, 0, 0, c.width, c.height)
   return c.toDataURL('image/jpeg', 0.6)
 }
-export default function Page() {
+function Site() {
   const { state: s, save } = useEstate()
   const [pid, setPid] = useState('p1')
   const materials = s.materials.filter(m => m.projectId === pid)
@@ -36,7 +38,7 @@ export default function Page() {
       save('Requisition raised', st => ({ materialOrders: [{ id: `MR-${Date.now()}`, projectId: pid, material: m.material, qty: v.qty, status: over ? 'PENDING_ADMIN' : 'APPROVED', overBudget: over ? 'Yes' : 'No', supplier: '', amount: 0 }, ...st.materialOrders] }))
       if (over) alert('This exceeds the BOQ budget and was sent to Admin for approval.')
     }} />}
-    {approved.length > 0 && <Form key={approved.join()} title="Issue purchase order" fields={[['id','Approved requisition',approved], ['supplier','Supplier'], ['amount','PO amount (৳)','number']]} onSave={v => patch(v.id, { supplier: v.supplier, amount: v.amount, status: 'ORDERED' }, `PO issued for ${v.id}`)} />}
+    {approved.length > 0 && <Form key={approved.join()} title="Issue purchase order" fields={[['id','Approved requisition',approved], ['supplier','Supplier',s.suppliers.map(x => x.name)], ['amount','PO amount (৳)','number']]} onSave={v => patch(v.id, { supplier: v.supplier, amount: v.amount, status: 'ORDERED' }, `PO issued for ${v.id}`)} />}
     {orders.filter(o => o.status === 'ORDERED').map(o => <p key={o.id} className="mb-2 text-sm">{o.id}: {o.qty} {o.material} from {o.supplier}, {bdt(o.amount)} <button className="ml-2 text-brand underline" onClick={() => patch(o.id, { status: 'RECEIVED' }, `GRN received ${o.id}`)}>Receive into stock (GRN)</button></p>)}
     <DataTable title="Requisitions, purchase orders and receipts" rows={orders} />
     <Form key={`ra${pid}`} title="Contractor RA bill" initial={{ security: 5, ait: 5, vat: 7.5 }} fields={[['contractor','Contractor'], ['value','Contract value (৳)','number'], ['progress','Total work done %','number'], ['security','Security deposit %','number'], ['ait','AIT %','number'], ['vat','VAT %','number']]} onSave={v => {
@@ -56,5 +58,11 @@ export default function Page() {
       <input name="photo" type="file" accept="image/*" className="field" />
       <button className="btn sm:col-span-2">Post update</button>
     </form>
+  </>)
+}
+export default function Page() {
+  return (<>
+    <nav className="mb-4 flex gap-4 font-semibold text-brand"><NavLink to="/engineer" end>Site and procurement</NavLink><NavLink to="/engineer/suppliers">Suppliers</NavLink></nav>
+    <Routes><Route index element={<Site />} /><Route path="suppliers" element={<Suppliers />} /></Routes>
   </>)
 }
