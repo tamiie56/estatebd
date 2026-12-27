@@ -3,7 +3,7 @@ export type UnitStatus = 'AVAILABLE'|'TEMP_LOCKED'|'BOOKED'|'SOLD'|'LANDOWNER_SH
 export interface User { id:string; name:string; email:string; password:string; role:Role }
 export interface Unit { id:string; projectId:string; tower:string; floor:number; size:number; bedrooms:number; facing:string; pricePerSqft:number; parking:number; status:UnitStatus }
 export interface Lead { id:string; name:string; phone:string; interest:string; stage:string; budget:number; source:string; followUp:string; type?:string; unit?:string; note?:string }
-export interface Booking { id:string; clientId:string; unitId:string; total:number; bookingMoney:number; date:string; salesId?:string; buyerName?:string; phone?:string; nid?:string; nominee?:string; address?:string; downPaymentAmount?:number; plan?:string; parkingSlots?:string }
+export interface Booking { id:string; clientId:string; unitId:string; total:number; bookingMoney:number; date:string; salesId?:string; buyerName?:string; phone?:string; nid?:string; nominee?:string; address?:string; downPaymentAmount?:number; plan?:string; parkingSlots?:string; status?:string }
 const projects = [
   { id:'p1', name:'Meghna Residential Tower', type:'Residential Tower', location:'Bashundhara R/A, Dhaka', towers:['A','B'], floors:8, rate:9500, size:1450, beds:3, category:'Residential', status:'Ongoing', handover:2028 },
   { id:'p2', name:'Gulshan Lakeview Condo', type:'Luxury Condo', location:'Gulshan 2, Dhaka', towers:['A'], floors:10, rate:22000, size:2800, beds:4, category:'Residential', status:'Ready', handover:2026 },
@@ -33,7 +33,7 @@ export const seed = {
     { bookingId:'b1', no:2, due:'2026-09-10', amount:1155000, status:'PAID' },
     { bookingId:'b1', no:3, due:'2026-12-10', amount:1155000, status:'OVERDUE' },
     { bookingId:'b1', no:4, due:'2027-03-10', amount:1155000, status:'UPCOMING' }],
-  pdcs: [{ bookingId:'b1', bank:'BRAC Bank', chequeNo:'004521', date:'2027-03-10', amount:1155000, status:'HELD' }],
+  pdcs: [{ bookingId:'b1', bank:'BRAC Bank', chequeNo:'004521', installmentNo:4, date:'2027-03-10', amount:1155000, status:'PENDING' }],
   boq: [{ projectId:'p1', head:'RCC Structure', budget:85000000, spent:61000000 }, { projectId:'p2', head:'Finishing', budget:42000000, spent:9000000 }],
   requisitions: [{ id:'MR-101', projectId:'p1', item:'60 Grade Rod', qty:'25 ton', status:'PENDING' }],
   purchaseOrders: [{ id:'PO-55', supplier:'BSRM', item:'60 Grade Rod', amount:2375000, status:'ISSUED' }],
@@ -47,6 +47,9 @@ export const seed = {
   parkingSlots: [{ projectId:'p1', code:'B1-01', unitId:'p1-A-202' }, { projectId:'p1', code:'B1-02', unitId:'' }, { projectId:'p1', code:'B1-03', unitId:'' }, { projectId:'p2', code:'B1-01', unitId:'' }, { projectId:'p3', code:'B1-01', unitId:'' }],
   holds: <{ unitId:string; by:string; prospect:string; until:number }[]>[],
   targets: [{ userId:'u2', target:100000000 }],
+  receipts: <{ id:string; bookingId:string; no:number; amount:number; lateFee:number; method:string; ref:string; date:string }[]>[],
+  refunds: <{ bookingId:string; paidAmount:number; deductionAmount:number; refundAmount:number; date:string }[]>[],
+  expenses: [{ projectId:'p1', category:'Materials', amount:2375000, date:'2026-11-15', note:'Steel rod' }, { projectId:'p1', category:'Labor', amount:900000, date:'2026-12-05', note:'Casting crew' }],
   auditLogs: [{ at:'2026-12-27T00:00:00Z', user:'System', action:'Demo data created' }],
 }
 export type EstateData = typeof seed

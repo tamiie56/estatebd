@@ -13,10 +13,10 @@ export default function Dashboard() {
   const value = (pid?: string) => sum(s.units.filter(u => (!pid || u.projectId === pid) && (u.status === 'BOOKED' || u.status === 'SOLD')).map(u => unitPrice(u, s.company)))
   const paid = sum(s.installments.filter(i => i.status === 'PAID').map(i => i.amount))
   const booking = sum(s.bookings.map(b => b.bookingMoney))
-  const unpaid = s.installments.filter(i => i.status !== 'PAID')
+  const unpaid = s.installments.filter(i => i.status !== 'PAID' && i.status !== 'CANCELLED')
   const overdue = sum(unpaid.filter(i => i.due < today).map(i => i.amount))
   const kpis = [['Total projects', s.projects.length], ['Available units', s.units.filter(u => u.status === 'AVAILABLE').length], ['Booked and sold value', bdt(value())],
-    ['Total collected', bdt(paid + booking)], ['Overdue installments', bdt(overdue)], ['Active construction sites', s.projects.filter(p => p.status === 'Ongoing').length]]
+    ['Total collected', bdt(paid + booking - sum(s.refunds.map(r => r.refundAmount)))], ['Overdue installments', bdt(overdue)], ['Active construction sites', s.projects.filter(p => p.status === 'Ongoing').length]]
   return (<>
     <div className="mb-6 grid gap-3 sm:grid-cols-3">{kpis.map(([l, v]) => <div key={l} className="rounded-lg border-l-4 border-growth bg-white p-4"><p className="text-sm text-slate-500">{l}</p><p className="text-2xl font-extrabold text-brand">{v}</p></div>)}</div>
     <div className="mb-8 grid gap-4 md:grid-cols-2">

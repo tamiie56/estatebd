@@ -2,3 +2,4 @@
 body { @apply bg-ice text-ink antialiased; }
 .btn { @apply rounded-md bg-brand px-4 py-2 font-semibold text-white hover:bg-brand/90; }
 .field { @apply w-full rounded-md border border-slate-300 px-3 py-2; }
+@media print { body * { visibility: hidden; } .receipt, .receipt * { visibility: visible; } .receipt { position: absolute; inset: 0 0 auto 0; border: 0; } .no-print { display: none; } }

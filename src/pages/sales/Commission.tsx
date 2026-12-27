@@ -3,7 +3,7 @@ import DataTable from '../../components/DataTable'
 import Form from '../admin/Form'
 export default function Commission() {
   const { state: s, user, save } = useEstate()
-  const mine = s.bookings.filter(b => b.salesId === user?.id)
+  const mine = s.bookings.filter(b => b.salesId === user?.id && b.status !== 'CANCELLED')
   const achieved = mine.reduce((a, b) => a + b.total, 0)
   const target = s.targets.find(t => t.userId === user?.id)?.target ?? 0
   const percent = s.commissions.find(c => c.role === 'SALES')?.percent ?? 0

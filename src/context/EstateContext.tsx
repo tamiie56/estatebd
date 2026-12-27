@@ -5,7 +5,7 @@ type State = EstateData & { sessionId: string | null }
 const load = (): State => {
   try { const raw = localStorage.getItem(KEY); if (raw) {
       const d = JSON.parse(raw) as State
-      return { ...seed, ...d, leads: d.leads.map((l, i) => ({ ...l, id: l.id ?? `L${i}`, source: l.source ?? 'Website', followUp: l.followUp ?? '', stage: l.stage.toUpperCase().replace(' ', '_') })), bookings: d.bookings.map(b => b.id === 'b1' ? { salesId: 'u2', ...b } : b), landRecords: d.landRecords.map(l => ({ ...seed.landRecords.find(x => x.projectId === l.projectId)!, ...l })), projects: d.projects.map(p => ({ ...seed.projects.find(x => x.id === p.id)!, ...p })) }
+      return { ...seed, ...d, pdcs: d.pdcs.map(c => ({ ...c, installmentNo: c.installmentNo ?? 4, status: c.status === 'HELD' ? 'PENDING' : c.status })), leads: d.leads.map((l, i) => ({ ...l, id: l.id ?? `L${i}`, source: l.source ?? 'Website', followUp: l.followUp ?? '', stage: l.stage.toUpperCase().replace(' ', '_') })), bookings: d.bookings.map(b => b.id === 'b1' ? { salesId: 'u2', ...b } : b), landRecords: d.landRecords.map(l => ({ ...seed.landRecords.find(x => x.projectId === l.projectId)!, ...l })), projects: d.projects.map(p => ({ ...seed.projects.find(x => x.id === p.id)!, ...p })) }
     } } catch { /* use seed */ }
   return { ...seed, sessionId: null }
 }

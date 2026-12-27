@@ -43,7 +43,7 @@ export default function Projects() {
         if (!p.towers.includes(v.tower)) return 'Add this tower to the project first.'
         const id = `${pid}-${v.tower}-${no}`
         if (s.units.some(u => u.id === id && u.id !== unit?.id)) return 'This unit number already exists.'
-        const booked = unit && s.bookings.some(b => b.unitId === unit.id)
+        const booked = unit && s.bookings.some(b => b.unitId === unit.id && b.status !== 'CANCELLED')
         if (booked && (id !== unit.id || !['BOOKED','SOLD'].includes(v.status))) return 'This unit has a booking. Its number cannot change and it can only be Booked or Sold.'
         if (unit && ['BOOKED','SOLD','LANDOWNER_SHARE'].includes(unit.status) && v.status === 'TEMP_LOCKED') return 'This unit cannot be temp locked.'
         if (unit?.status === 'SOLD' && v.status === 'BOOKED' && !booked) return 'A sold unit cannot be booked again.'
