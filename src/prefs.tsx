@@ -18,5 +18,5 @@ export function ThemeToggle() {
 }
 export function LangToggle() {
   const bnOn = use('lang') === 'bn'
-  return <button className="text-sm" aria-label="Change language" onClick={() => set('lang', bnOn ? 'en' : 'bn')}><span className={bnOn ? '' : 'font-bold text-brand'}>EN</span> | <span className={bnOn ? 'font-bold text-brand' : ''}>বাং</span></button>
+  return <button className="text-sm font-semibold" aria-label={bnOn ? 'Switch to English' : 'Switch to Bangla'} title={bnOn ? 'Switch to English' : 'Switch to Bangla'} onClick={() => set('lang', bnOn ? 'en' : 'bn')}><span><span className={bnOn ? 'font-extrabold text-growth' : 'opacity-60'}>B</span>/<span className={bnOn ? 'opacity-60' : 'font-extrabold text-growth'}>E</span></span></button>
 }
