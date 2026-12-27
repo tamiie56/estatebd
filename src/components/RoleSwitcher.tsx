@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useLocation } from 'react-router-dom'
 import { Users } from 'lucide-react'
 import { useEstate, home } from '../context/EstateContext'
 import { Role } from '../data/seed'
@@ -7,6 +7,8 @@ export default function RoleSwitcher() {
   const [open, setOpen] = useState(false)
   const { switchRole, reset, user } = useEstate()
   const nav = useNavigate()
+  const { pathname } = useLocation()
+  if (pathname === '/' || pathname === '/landowner' || pathname.startsWith('/projects')) return null
   return (<div className="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-2">
     {open && <div className="w-52 rounded-lg bg-night p-2 text-sm text-white shadow-xl">
       {(Object.keys(home) as Role[]).map(r => <button key={r} onClick={() => { switchRole(r); nav(home[r]); setOpen(false) }}

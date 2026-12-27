@@ -5,7 +5,7 @@ import { Menu } from 'lucide-react'
 import { useEstate, home } from '../../context/EstateContext'
 const links = [['Home','/'],['Projects','/#projects'],['Ongoing','/?status=Ongoing#projects'],['Ready Flats','/?status=Ready#projects'],['Landowner/JV','/landowner'],['Contact','#contact']]
 export default function PublicLayout() {
-  const { user, logout } = useEstate()
+  const { user, logout, state: { company } } = useEstate()
   const [open, setOpen] = useState(false)
   const loc = useLocation()
   const t = useT()
@@ -18,7 +18,7 @@ export default function PublicLayout() {
   return (<div className="bg-white">
     <nav className="sticky top-0 z-40 border-b bg-white">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-2">
-        <Link to="/" className="mr-auto"><img src="/logo.png" alt="EstateBD" className="h-14" /></Link>
+        <Link to="/" className="mr-auto"><span className="flex items-center gap-2 py-1 text-xl font-extrabold"><img src="/logo-mark.png" alt="EstateBD" className="h-10" /><span>Estate<span className="text-growth">BD</span></span></span></Link>
         <button className="lg:hidden" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}><Menu /></button>
         <div className={`${open ? 'flex' : 'hidden'} order-last w-full flex-col gap-4 text-sm font-semibold lg:order-none lg:mr-auto lg:flex lg:w-auto lg:flex-row`}>
           {links.map(([l, to]) => <Link key={l} to={to.startsWith('#') ? loc.pathname + loc.search + to : to} className="hover:text-brand">{t(l)}</Link>)}
@@ -43,7 +43,7 @@ export default function PublicLayout() {
       <div className="mx-auto grid max-w-6xl gap-8 sm:grid-cols-3">
         <div><p className="text-xl font-extrabold text-white">Estate<span className="text-growth">BD</span></p><p>Find • Manage • Own</p></div>
         <div className="flex flex-col gap-2"><b className="text-white">Explore</b>{links.slice(1, 5).map(([l, to]) => <Link key={l} to={to}>{l}</Link>)}</div>
-        <address className="flex flex-col gap-2 not-italic"><b className="text-white">Contact (demo details)</b><span>Bashundhara R/A, Dhaka</span><span>+880 1700-000000</span><span>hello@estatebd.com</span></address>
+        <address className="flex flex-col gap-2 not-italic"><b className="text-white">Contact</b><span>{company.address}</span><span>{company.phone}</span><span>{company.email}</span></address>
       </div>
       <p className="mx-auto mt-8 flex max-w-6xl justify-between border-t border-white/10 pt-4 text-slate-500"><span>© 2026 EstateBD</span><Link to="/auth">Staff Portal</Link></p>
     </footer>

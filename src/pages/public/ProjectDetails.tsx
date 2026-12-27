@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowUpDown, Zap, Sun, Dumbbell, Car, Cctv, MapPin } from 'lucide-react'
 import { useEstate, bdt, unitPrice } from '../../context/EstateContext'
+import { exteriors, interiors } from '../../data/photos'
 import Cover from '../../components/public/Cover'
 import LeadForm from '../../components/public/LeadForm'
 const amenities = [[ArrowUpDown,'Lift'],[Zap,'Generator'],[Sun,'Rooftop'],[Dumbbell,'Gym'],[Car,'Parking'],[Cctv,'CCTV']] as const
@@ -16,6 +17,7 @@ export default function ProjectDetails() {
   const [months, setMonths] = useState(36)
   const p = state.projects.find(x => x.id === id)
   if (!p) return <p className="p-8">Project not found. <Link to="/" className="text-brand underline">See all projects</Link></p>
+  const gallery = [exteriors[state.projects.indexOf(p) % exteriors.length], ...interiors]
   const units = state.units.filter(u => u.projectId === p.id)
   const unit = units.find(u => u.id === picked && u.status === 'AVAILABLE')
   const total = price ?? p.size * p.rate
@@ -24,8 +26,9 @@ export default function ProjectDetails() {
   return (<main className="mx-auto max-w-6xl px-4 py-8">
     <h1 className="text-3xl font-extrabold text-brand">{p.name}</h1>
     <p className="mb-4">{p.location}. {p.status}, handover {p.handover}.</p>
-    <Cover seed={shot} className="h-72 rounded-lg" />
-    <div className="mt-2 flex gap-2">{[0,1,2,3].map(i => <button key={i} aria-label={`View image ${i + 1}`} onClick={() => setShot(i)} className={`w-24 border-2 ${shot === i ? 'border-growth' : 'border-transparent'}`}><Cover seed={i} className="h-16" /></button>)}</div>
+    <Cover src={gallery[shot]} alt={p.name} className="h-72 rounded-xl md:h-[30rem]" />
+    <div className="mt-2 flex gap-2">{[0,1,2,3].map(i => <button key={i} aria-label={`View image ${i + 1}`} onClick={() => setShot(i)} className={`w-24 border-2 ${shot === i ? 'border-growth' : 'border-transparent'}`}><Cover src={gallery[i]} className="h-16" /></button>)}</div>
+    <p className="mt-1 text-xs text-slate-500">Photos are indicative and may not show this project.</p>
     <h2 className={h}>Amenities</h2>
     <ul className="flex flex-wrap gap-6">{amenities.map(([Icon, l]) => <li key={l} className="flex items-center gap-2"><Icon className="text-growth" />{l}</li>)}</ul>
     <div className="grid gap-6 md:grid-cols-2">
