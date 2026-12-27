@@ -27,9 +27,9 @@ export default function PublicLayout() {
   }, [loc.key])
   return (<div className="site bg-white">
     <nav className={`${home_ ? 'fixed inset-x-0' : 'sticky'} top-0 z-40 border-b transition-colors ${clear ? 'border-white/15 text-white' : 'solid border-slate-200 bg-white/90 backdrop-blur'}`}>
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-3 px-4 py-3">
-        <Link to="/" className="mr-auto flex items-center gap-2 text-xl font-extrabold"><img src={clear ? '/logo-mark-light.png' : '/logo-mark.png'} alt="" className="h-9 [.dark_&]:hidden" /><img src="/logo-mark-light.png" alt="" className="hidden h-9 [.dark_&]:block" /><span>Estate<span className="text-growth">BD</span></span></Link>
-        <div className={`${open ? 'flex' : 'hidden'} order-last w-full flex-col gap-4 py-4 text-sm font-semibold xl:order-none xl:mr-auto xl:flex xl:w-auto xl:flex-row xl:gap-6 xl:py-0`}>
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-1.5 px-4 py-3 sm:gap-x-3 xl:flex-nowrap">
+        <Link to="/" className="mr-auto flex items-center gap-2 text-lg sm:text-xl font-extrabold"><img src={clear ? '/logo-mark-light.png' : '/logo-mark.png'} alt="" className="h-7 sm:h-9 [.dark_&]:hidden" /><img src="/logo-mark-light.png" alt="" className="hidden h-7 sm:h-9 [.dark_&]:block" /><span>Estate<span className="text-growth">BD</span></span></Link>
+        <div className={`${open ? 'flex' : 'hidden'} order-last w-full flex-col gap-4 py-4 text-sm font-semibold xl:order-none xl:mr-auto xl:flex xl:w-auto xl:flex-row xl:gap-5 xl:py-0`}>
           {links.map(([l, to]) => <NavLink key={l} to={to} end={to === '/'} className={({ isActive }) => `border-b-2 py-1 hover:border-growth/60 xl:whitespace-nowrap ${isActive ? 'border-growth' : 'border-transparent'}`}>{t(l)}</NavLink>)}
         </div>
         <PrefsMenu />
@@ -41,7 +41,7 @@ export default function PublicLayout() {
             <button onClick={logout}>Sign out</button>
           </div>
         </details> : <Link to="/auth" aria-label={t('Sign In')} title={t('Sign In')} className="grid h-9 w-9 place-items-center rounded-full hover:bg-slate-400/20"><UserRound size={19} /></Link>}
-        <Link to="/book-visit" className={`hidden rounded-full px-5 py-2 text-sm font-semibold sm:block ${clear ? 'bg-white text-slate-900' : 'bg-brand text-white'}`}>{t('Book a Visit')}</Link>
+        <Link to="/book-visit" className={`hidden shrink-0 whitespace-nowrap rounded-full px-5 py-2 text-sm font-semibold sm:block ${clear ? 'bg-white text-slate-900' : 'bg-brand text-white'}`}>{t('Book a Visit')}</Link>
         <button className="grid h-9 w-9 place-items-center xl:hidden" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}><Menu /></button>
         {open && <Link to="/book-visit" className="order-last w-full pb-2 text-sm font-semibold underline sm:hidden">{t('Book a Visit')}</Link>}
       </div>

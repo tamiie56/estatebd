@@ -3,7 +3,7 @@ import { Moon, Sun } from 'lucide-react'
 const subs = new Set<() => void>()
 const get = (k: string) => { try { return localStorage.getItem('estatebd:' + k) } catch { return null } }
 const set = (k: string, v: string) => { try { localStorage.setItem('estatebd:' + k, v) } catch { /* ignore */ } apply(); subs.forEach(f => f()) }
-const apply = () => document.documentElement.classList.toggle('dark', get('theme') === 'dark')
+const apply = () => { document.documentElement.classList.toggle('dark', get('theme') === 'dark'); document.documentElement.lang = get('lang') === 'bn' ? 'bn' : 'en' }
 apply()
 const use = (k: string) => useSyncExternalStore(f => { subs.add(f); return () => { subs.delete(f) } }, () => get(k))
 const bn: Record<string, string> = { Home:'হোম', Projects:'প্রকল্পসমূহ', Ongoing:'চলমান', 'Ready Flats':'রেডি ফ্ল্যাট', 'Landowner/JV':'জমির মালিক/জেভি', Contact:'যোগাযোগ', About:'আমাদের সম্পর্কে', 'Sign In':'সাইন ইন', 'Book a Visit':'ভিজিট বুক করুন',
@@ -18,10 +18,10 @@ export function ThemeToggle() {
 }
 export function LangToggle() {
   const bnOn = use('lang') === 'bn'
-  const side = (on: boolean) => `relative z-10 w-9 text-center transition-colors ${on ? 'text-white' : 'opacity-70'}`
+  const side = (on: boolean) => `relative z-10 w-7 text-center sm:w-9 transition-colors ${on ? 'text-white' : 'opacity-70'}`
   return (<button role="switch" aria-checked={bnOn} aria-label="Bangla language" title={bnOn ? 'Switch to English' : 'Switch to Bangla'} onClick={() => set('lang', bnOn ? 'en' : 'bn')}
     className="relative inline-flex shrink-0 items-center rounded-full border border-slate-400/60 p-0.5 text-xs font-bold leading-6">
-    <span aria-hidden className={`absolute left-0.5 top-0.5 h-6 w-9 rounded-full bg-growth transition-transform motion-reduce:transition-none ${bnOn ? 'translate-x-9' : ''}`} />
+    <span aria-hidden className={`absolute left-0.5 top-0.5 h-6 w-7 rounded-full sm:w-9 bg-growth transition-transform motion-reduce:transition-none ${bnOn ? 'translate-x-7 sm:translate-x-9' : ''}`} />
     <span className={side(!bnOn)}>EN</span><span className={side(bnOn)}>বাং</span>
   </button>)
 }
