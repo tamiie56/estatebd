@@ -1,6 +1,6 @@
 import { Link, useSearchParams, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { useEstate, bdt } from '../../context/EstateContext'
+import { useEstate, bdt, unitPrice } from '../../context/EstateContext'
 import Cover from '../../components/public/Cover'
 import LeadForm from '../../components/public/LeadForm'
 const ranges: Record<string, [number, number]> = { 'Under ৳2 crore': [0, 2e7], '৳2–5 crore': [2e7, 5e7], 'Above ৳5 crore': [5e7, Infinity] }
@@ -9,7 +9,7 @@ export default function Home() {
   const [q] = useSearchParams()
   const nav = useNavigate()
   const list = state.projects.map((p, i) => {
-    const prices = state.units.filter(u => u.projectId === p.id && u.status === 'AVAILABLE').map(u => u.size * u.pricePerSqft)
+    const prices = state.units.filter(u => u.projectId === p.id && u.status === 'AVAILABLE').map(u => unitPrice(u, state.company))
     return { ...p, i, price: prices.length ? Math.min(...prices) : null }
   }).filter(p => {
     const r = ranges[q.get('price') ?? '']

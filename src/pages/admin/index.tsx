@@ -1,12 +1,12 @@
-import DataTable from '../../components/DataTable'
-import { useEstate } from '../../context/EstateContext'
+import { NavLink, Route, Routes } from 'react-router-dom'
+import Dashboard from './Dashboard'
+import Land from './Land'
+import Projects from './Projects'
+import Settings from './Settings'
+const tabs = [['/admin','Dashboard'], ['/admin/land','Land bank'], ['/admin/projects','Projects and units'], ['/admin/settings','Settings']]
 export default function Page() {
-  const { state: s } = useEstate()
   return (<>
-    <h1 className="mb-6 text-2xl font-extrabold text-brand">Managing director overview</h1>
-    <DataTable title="Projects" rows={s.projects.map(p => ({ name:p.name, type:p.type, location:p.location, units:s.units.filter(u => u.projectId === p.id).length, available:s.units.filter(u => u.projectId === p.id && u.status === 'AVAILABLE').length }))} />
-    <DataTable title="Land records and JV shares" rows={s.landRecords} />
-    <DataTable title="Users" rows={s.users} />
-    <DataTable title="Audit log" rows={s.auditLogs} />
+    <nav className="mb-6 flex gap-2 overflow-x-auto">{tabs.map(([to, l]) => <NavLink key={to} to={to} end className={({ isActive }) => `whitespace-nowrap rounded px-3 py-2 font-semibold ${isActive ? 'bg-brand text-white' : 'bg-white'}`}>{l}</NavLink>)}</nav>
+    <Routes><Route index element={<Dashboard />} /><Route path="land" element={<Land />} /><Route path="projects" element={<Projects />} /><Route path="settings" element={<Settings />} /></Routes>
   </>)
 }

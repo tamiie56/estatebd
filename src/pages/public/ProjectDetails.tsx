@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowUpDown, Zap, Sun, Dumbbell, Car, Cctv, MapPin } from 'lucide-react'
-import { useEstate, bdt } from '../../context/EstateContext'
+import { useEstate, bdt, unitPrice } from '../../context/EstateContext'
 import Cover from '../../components/public/Cover'
 import LeadForm from '../../components/public/LeadForm'
 const amenities = [[ArrowUpDown,'Lift'],[Zap,'Generator'],[Sun,'Rooftop'],[Dumbbell,'Gym'],[Car,'Parking'],[Cctv,'CCTV']] as const
@@ -38,9 +38,9 @@ export default function ProjectDetails() {
     <h2 className={h}>Live unit availability</h2>
     <p className="mb-3 flex flex-wrap gap-2 text-xs">{Object.entries(tone).map(([s, c]) => <span key={s} className={`rounded border px-2 py-1 ${c}`}>{s.replace('_', ' ')} ({units.filter(u => u.status === s).length})</span>)}</p>
     <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-8">{units.map(u => <button key={u.id} disabled={u.status !== 'AVAILABLE'} aria-pressed={picked === u.id}
-      onClick={() => { setPicked(u.id); setPrice(u.size * u.pricePerSqft) }}
-      className={`rounded border p-2 text-xs disabled:cursor-not-allowed ${tone[u.status]} ${picked === u.id ? 'ring-2 ring-brand' : ''}`}><b>{u.id.slice(3)}</b><br />{u.size} sqft<br />{u.status.replace('_', ' ')}</button>)}</div>
-    {unit && <p className="mt-3 font-semibold">Selected {unit.id.slice(3)}: {unit.bedrooms ? `${unit.bedrooms} bed, ` : ''}{unit.facing} facing, {unit.parking} parking, {bdt(unit.size * unit.pricePerSqft)}</p>}
+      onClick={() => { setPicked(u.id); setPrice(unitPrice(u, state.company)) }}
+      className={`rounded border p-2 text-xs disabled:cursor-not-allowed ${tone[u.status]} ${picked === u.id ? 'ring-2 ring-brand' : ''}`}><b>{u.id.slice(u.projectId.length + 1)}</b><br />{u.size} sqft<br />{u.status.replace('_', ' ')}</button>)}</div>
+    {unit && <p className="mt-3 font-semibold">Selected {unit.id.slice(unit.projectId.length + 1)}: {unit.bedrooms ? `${unit.bedrooms} bed, ` : ''}{unit.facing} facing, {unit.parking} parking, {bdt(unitPrice(unit, state.company))}</p>}
     <div className="grid gap-8 md:grid-cols-2">
       <div><h2 className={h}>Installment calculator</h2>
         <div className="space-y-3">{([['Unit price (৳)', total, setPrice], ['Down payment (%)', down, setDown], ['Duration (months)', months, setMonths]] as const).map(([l, v, set]) =>

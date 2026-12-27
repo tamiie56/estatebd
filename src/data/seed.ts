@@ -18,9 +18,9 @@ export const seed = {
     u('u5','Sadia Karim','manager@estatebd.com','PROPERTY_MANAGER'), u('u6','Mahmud Hasan','client@estatebd.com','CLIENT')],
   projects, units,
   landRecords: [
-    { projectId:'p1', mouza:'Joar Sahara', dag:'1204', khatiyan:'587', landownerShare:45, developerShare:55 },
-    { projectId:'p2', mouza:'Gulshan', dag:'88', khatiyan:'112', landownerShare:50, developerShare:50 },
-    { projectId:'p3', mouza:'Agrabad', dag:'3321', khatiyan:'940', landownerShare:40, developerShare:60 }],
+    { projectId:'p1', mouza:'Joar Sahara', dag:'1204', khatiyan:'587', landownerShare:45, developerShare:55, deedNo:'DL-4521', katha:12, mutation:'Mutated', signingMoney:6000000, agreement:'JV signed 2025' },
+    { projectId:'p2', mouza:'Gulshan', dag:'88', khatiyan:'112', landownerShare:50, developerShare:50, deedNo:'DL-0932', katha:15, mutation:'Mutated', signingMoney:7500000, agreement:'JV signed 2025' },
+    { projectId:'p3', mouza:'Agrabad', dag:'3321', khatiyan:'940', landownerShare:40, developerShare:60, deedNo:'DL-7710', katha:20, mutation:'Pending', signingMoney:10000000, agreement:'JV signed 2025' }],
   leads: [
     { name:'Farhana Akter', phone:'01711-000111', interest:'p1', stage:'Site Visit', budget:15000000 },
     { name:'Imran Chowdhury', phone:'01819-000222', interest:'p2', stage:'Negotiation', budget:65000000 },
@@ -40,6 +40,9 @@ export const seed = {
   rentals: [{ tenant:'Arif Traders', unitId:'p3-A-101', leaseEnd:'2027-12-31', rent:95000, serviceCharge:8000, status:'DUE' }],
   handovers: [{ unitId:'p1-A-202', electrical:'OK', plumbing:'Pending', paint:'Pending' }],
   tickets: [{ id:'T-12', unitId:'p1-A-202', issue:'Water seepage in bathroom', priority:'High', status:'OPEN' }],
+  company: { name:'EstateBD', phone:'+880 1700-000000', email:'hello@estatebd.com', address:'Bashundhara R/A, Dhaka', utility:350000, parkingCharge:500000 },
+  commissions: [{ role:'SALES', percent:1 }],
+  parkingSlots: [{ projectId:'p1', code:'B1-01', unitId:'p1-A-202' }],
   auditLogs: [{ at:'2026-12-27T00:00:00Z', user:'System', action:'Demo data created' }],
 }
 export type EstateData = typeof seed

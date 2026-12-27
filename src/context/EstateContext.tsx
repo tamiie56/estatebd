@@ -5,7 +5,7 @@ type State = EstateData & { sessionId: string | null }
 const load = (): State => {
   try { const raw = localStorage.getItem(KEY); if (raw) {
       const d = JSON.parse(raw) as State
-      return { ...d, projects: d.projects.map(p => ({ ...seed.projects.find(x => x.id === p.id)!, ...p })) }
+      return { ...seed, ...d, landRecords: d.landRecords.map(l => ({ ...seed.landRecords.find(x => x.projectId === l.projectId)!, ...l })), projects: d.projects.map(p => ({ ...seed.projects.find(x => x.id === p.id)!, ...p })) }
     } } catch { /* use seed */ }
   return { ...seed, sessionId: null }
 }
@@ -14,6 +14,11 @@ const log = (s: State, user: string, action: string): State =>
 function useStore() {
   const [state, setState] = useState<State>(load)
   useEffect(() => { try { localStorage.setItem(KEY, JSON.stringify(state)) } catch { /* storage full */ } }, [state])
+  useEffect(() => {
+    const sync = (e: StorageEvent) => { if (e.key === KEY) setState(load()) }
+    window.addEventListener('storage', sync)
+    return () => window.removeEventListener('storage', sync)
+  }, [])
   const user = state.users.find(u => u.id === state.sessionId) ?? null
   const start = (u: User, action: string) => setState(s => log({ ...s, sessionId: u.id }, u.name, action))
   return {
@@ -36,6 +41,7 @@ function useStore() {
       setState(s => log({ ...s, leads: [{ budget: 0, ...lead, stage: 'New' }, ...s.leads] }, lead.name, lead.type))
       return true
     },
+    save(action: string, patch: (s: State) => Partial<State>) { setState(s => log({ ...s, ...patch(s) }, user?.name ?? 'System', action)) },
     logout() { setState(s => ({ ...s, sessionId: null })) },
     reset() { setState({ ...seed, sessionId: null }) },
   }
@@ -44,4 +50,6 @@ const Ctx = createContext<ReturnType<typeof useStore> | null>(null)
 export const EstateProvider = ({ children }: { children: ReactNode }) => <Ctx.Provider value={useStore()}>{children}</Ctx.Provider>
 export const useEstate = () => useContext(Ctx)!
 export const bdt = (n: number) => '৳' + n.toLocaleString('en-IN')
+export const unitPrice = (u: { size: number; pricePerSqft: number; parking: number }, c: { utility: number; parkingCharge: number }) =>
+  u.size * u.pricePerSqft + c.utility + u.parking * c.parkingCharge
 export const home: Record<Role, string> = { ADMIN:'/admin', SALES:'/sales', ACCOUNTS:'/accounts', ENGINEER:'/engineer', PROPERTY_MANAGER:'/property-manager', CLIENT:'/client' }
