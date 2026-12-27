@@ -3,7 +3,7 @@ import { Phone, Plus } from 'lucide-react'
 import { useEstate } from '../../context/EstateContext'
 export default function Faq({ title = 'Common questions', items, wide }: { title?: string; items: [string, string][]; wide?: boolean }) {
   const { state: { company } } = useEstate()
-  return (<section className={`mx-auto grid ${wide ? 'max-w-site' : 'max-w-6xl'} gap-6 px-4 py-20 lg:grid-cols-[1fr_2fr]`}>
+  return (<section className={`mx-auto grid ${wide ? 'max-w-[clamp(min(100%,72rem),84%,80rem)]' : 'max-w-6xl'} gap-6 px-4 py-20 lg:grid-cols-[1fr_2fr]`}>
     <div className="flex flex-col rounded-3xl bg-brand p-8 text-white">
       <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{title}</h2>
       <p className="mt-3 text-white/80">Did not find your answer? Talk to the sales team.</p>

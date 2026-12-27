@@ -1,1 +1,1 @@
-export default { darkMode: 'class', content: ['./index.html','./src/**/*.{ts,tsx}'], theme: { extend: { maxWidth: { site: 'clamp(min(100%, 72rem), 84%, 80rem)' }, colors: { brand:'#0B4A99', growth:'#4EB31C', ink:'#0F172A', ice:'#F8FAFC', night:'#0B1120' } } }, plugins: [] }
+export default { content: ['./index.html','./src/**/*.{ts,tsx}'], theme: { extend: { colors: { brand:'#0B4A99', growth:'#4EB31C', ink:'#0F172A', ice:'#F8FAFC', night:'#0B1120' } } }, plugins: [] }

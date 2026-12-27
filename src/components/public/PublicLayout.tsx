@@ -28,7 +28,7 @@ export default function PublicLayout() {
   return (<div className="site bg-white">
     <nav className={`${home_ ? 'fixed inset-x-0' : 'sticky'} top-0 z-40 border-b transition-colors ${clear ? 'border-white/15 text-white' : 'solid border-slate-200 bg-white/90 backdrop-blur'}`}>
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-3 px-4 py-3">
-        <Link to="/" className="mr-auto flex items-center gap-2 text-xl font-extrabold"><img src={clear ? '/logo-mark-light.png' : '/logo-mark.png'} alt="" className="h-9 dark:hidden" /><img src="/logo-mark-light.png" alt="" className="hidden h-9 dark:block" /><span>Estate<span className="text-growth">BD</span></span></Link>
+        <Link to="/" className="mr-auto flex items-center gap-2 text-xl font-extrabold"><img src={clear ? '/logo-mark-light.png' : '/logo-mark.png'} alt="" className="h-9 [.dark_&]:hidden" /><img src="/logo-mark-light.png" alt="" className="hidden h-9 [.dark_&]:block" /><span>Estate<span className="text-growth">BD</span></span></Link>
         <div className={`${open ? 'flex' : 'hidden'} order-last w-full flex-col gap-4 py-4 text-sm font-semibold xl:order-none xl:mr-auto xl:flex xl:w-auto xl:flex-row xl:gap-6 xl:py-0`}>
           {links.map(([l, to]) => <NavLink key={l} to={to} end={to === '/'} className={({ isActive }) => `border-b-2 py-1 hover:border-growth/60 xl:whitespace-nowrap ${isActive ? 'border-growth' : 'border-transparent'}`}>{t(l)}</NavLink>)}
         </div>

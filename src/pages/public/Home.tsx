@@ -29,16 +29,16 @@ export default function Home() {
   const t = useT()
   const list = useProjects()
   return (<>
-    <header className="relative flex min-h-screen flex-col justify-center bg-night text-white supports-[height:100svh]:min-h-[100svh]">
+    <header className="relative flex min-h-screen flex-col justify-end bg-night text-white supports-[height:100svh]:min-h-[100svh]">
       <HeroVideo />
-      <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} className="relative mx-auto w-full max-w-6xl px-4 pb-12 pt-24">
-        <h1 className="max-w-5xl text-5xl font-bold leading-[1.05] tracking-tight sm:text-7xl lg:text-[5.5rem]">{t('Homes and workplaces, built to be handed over')}</h1>
-        <p className="mt-6 max-w-2xl text-xl text-white/85 sm:text-2xl">{t('Explore our projects in Dhaka and Chattogram.')}</p>
-        <SearchBar className="mt-10" />
+      <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} className="relative mx-auto w-full max-w-6xl px-4 pb-12 pt-36">
+        <h1 className="max-w-3xl text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">{t('Homes and workplaces, built to be handed over')}</h1>
+        <p className="mt-5 max-w-xl text-lg text-white/80">{t('Explore our projects in Dhaka and Chattogram.')}</p>
+        <SearchBar className="mt-8" />
       </motion.div>
     </header>
 
-    <section className="mx-auto max-w-site px-4 py-24">
+    <section className="mx-auto max-w-[clamp(min(100%,72rem),84%,80rem)] px-4 py-24">
       <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
         <h2 className="text-3xl font-bold tracking-tight sm:text-5xl">{t('Featured projects')}</h2>
         <Link to="/projects" className="font-semibold text-brand underline underline-offset-4">See all projects</Link>
@@ -46,7 +46,7 @@ export default function Home() {
       <ProjectCards list={list.slice(0, 4)} />
     </section>
 
-    <section className="bg-ice py-24"><div className="mx-auto max-w-site px-4">
+    <section className="bg-ice py-24"><div className="mx-auto max-w-[clamp(min(100%,72rem),84%,80rem)] px-4">
       <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
         <h2 className={h2}>What we do</h2>
         <p className="max-w-md text-slate-600">From the first site visit to maintenance after you move in.</p>
@@ -75,7 +75,7 @@ export default function Home() {
       </div>
     </div></section>
 
-    <section className="mx-auto max-w-site px-4 py-24">
+    <section className="mx-auto max-w-[clamp(min(100%,72rem),84%,80rem)] px-4 py-24">
       <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
         <h2 className={h2}>Where we build</h2>
         <p className="text-slate-600">Pick a neighbourhood to see the project there.</p>
@@ -92,7 +92,7 @@ export default function Home() {
       </div>
     </section>
 
-    <section className="bg-night py-24 text-white"><div className="mx-auto max-w-site px-4">
+    <section className="bg-night py-24 text-white"><div className="mx-auto max-w-[clamp(min(100%,72rem),84%,80rem)] px-4">
       <h2 className={h2}>From first visit to your keys</h2>
       <ol className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
         {steps.map(([Icon, title, text], i) => <li key={title} className="relative">
@@ -105,7 +105,7 @@ export default function Home() {
       </ol>
     </div></section>
 
-    <section className="mx-auto max-w-site px-4 pt-24">
+    <section className="mx-auto max-w-[clamp(min(100%,72rem),84%,80rem)] px-4 pt-24">
       <div className="grid overflow-hidden rounded-3xl bg-[#10331a] text-white lg:grid-cols-[1.2fr_1fr]">
         <div className="p-8 sm:p-14">
           <h2 className={h2}>Own land? Build it with us</h2>
@@ -127,7 +127,7 @@ export default function Home() {
       ['How do I check which units are free?', 'Open any project page. The unit grid shows available, booked and sold units.'],
     ]} />
 
-    <section className="mx-auto max-w-site px-4 pb-24">
+    <section className="mx-auto max-w-[clamp(min(100%,72rem),84%,80rem)] px-4 pb-24">
       <div className="relative flex min-h-[30rem] items-end overflow-hidden rounded-3xl bg-night p-4 sm:p-8 lg:items-center lg:justify-end">
         <Cover src={visitPhoto} className="absolute inset-0 h-full" />
         <div className="relative w-full max-w-md rounded-3xl bg-white p-8 text-ink shadow-2xl">
