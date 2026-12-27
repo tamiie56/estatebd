@@ -5,7 +5,7 @@ type State = EstateData & { sessionId: string | null }
 const load = (): State => {
   try { const raw = localStorage.getItem(KEY); if (raw) {
       const d = JSON.parse(raw) as State
-      return { ...seed, ...d, landRecords: d.landRecords.map(l => ({ ...seed.landRecords.find(x => x.projectId === l.projectId)!, ...l })), projects: d.projects.map(p => ({ ...seed.projects.find(x => x.id === p.id)!, ...p })) }
+      return { ...seed, ...d, leads: d.leads.map((l, i) => ({ ...l, id: l.id ?? `L${i}`, source: l.source ?? 'Website', followUp: l.followUp ?? '', stage: l.stage.toUpperCase().replace(' ', '_') })), bookings: d.bookings.map(b => b.id === 'b1' ? { salesId: 'u2', ...b } : b), landRecords: d.landRecords.map(l => ({ ...seed.landRecords.find(x => x.projectId === l.projectId)!, ...l })), projects: d.projects.map(p => ({ ...seed.projects.find(x => x.id === p.id)!, ...p })) }
     } } catch { /* use seed */ }
   return { ...seed, sessionId: null }
 }
@@ -18,6 +18,16 @@ function useStore() {
     const sync = (e: StorageEvent) => { if (e.key === KEY) setState(load()) }
     window.addEventListener('storage', sync)
     return () => window.removeEventListener('storage', sync)
+  }, [])
+  useEffect(() => {
+    const expire = () => setState(s => {
+      const old = s.holds.filter(h => h.until <= Date.now())
+      if (!old.length) return s
+      return log({ ...s, holds: s.holds.filter(h => !old.includes(h)), units: s.units.map(u => u.status === 'TEMP_LOCKED' && old.some(h => h.unitId === u.id) ? { ...u, status: 'AVAILABLE' as const } : u) }, 'System', '48-hour hold expired')
+    })
+    expire()
+    const t = setInterval(expire, 30000)
+    return () => clearInterval(t)
   }, [])
   const user = state.users.find(u => u.id === state.sessionId) ?? null
   const start = (u: User, action: string) => setState(s => log({ ...s, sessionId: u.id }, u.name, action))
@@ -38,7 +48,7 @@ function useStore() {
     switchRole(role: Role) { const u = state.users.find(x => x.role === role); if (u) start(u, 'Demo role switch') },
     addLead(lead: { name: string; phone: string; interest: string; type: string; unit?: string; note?: string; budget?: number }) {
       if (lead.unit && state.units.find(x => x.id === lead.unit)?.status !== 'AVAILABLE') return false
-      setState(s => log({ ...s, leads: [{ budget: 0, ...lead, stage: 'New' }, ...s.leads] }, lead.name, lead.type))
+      setState(s => log({ ...s, leads: [{ budget: 0, ...lead, id: `L${Date.now()}`, source: 'Website', followUp: new Date(Date.now() + 864e5).toISOString().slice(0, 10), stage: 'NEW' }, ...s.leads] }, lead.name, lead.type))
       return true
     },
     save(action: string, patch: (s: State) => Partial<State>) { setState(s => log({ ...s, ...patch(s) }, user?.name ?? 'System', action)) },

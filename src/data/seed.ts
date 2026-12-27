@@ -2,6 +2,8 @@ export type Role = 'ADMIN'|'SALES'|'ACCOUNTS'|'ENGINEER'|'PROPERTY_MANAGER'|'CLI
 export type UnitStatus = 'AVAILABLE'|'TEMP_LOCKED'|'BOOKED'|'SOLD'|'LANDOWNER_SHARE'
 export interface User { id:string; name:string; email:string; password:string; role:Role }
 export interface Unit { id:string; projectId:string; tower:string; floor:number; size:number; bedrooms:number; facing:string; pricePerSqft:number; parking:number; status:UnitStatus }
+export interface Lead { id:string; name:string; phone:string; interest:string; stage:string; budget:number; source:string; followUp:string; type?:string; unit?:string; note?:string }
+export interface Booking { id:string; clientId:string; unitId:string; total:number; bookingMoney:number; date:string; salesId?:string; buyerName?:string; phone?:string; nid?:string; nominee?:string; address?:string; downPaymentAmount?:number; plan?:string; parkingSlots?:string }
 const projects = [
   { id:'p1', name:'Meghna Residential Tower', type:'Residential Tower', location:'Bashundhara R/A, Dhaka', towers:['A','B'], floors:8, rate:9500, size:1450, beds:3, category:'Residential', status:'Ongoing', handover:2028 },
   { id:'p2', name:'Gulshan Lakeview Condo', type:'Luxury Condo', location:'Gulshan 2, Dhaka', towers:['A'], floors:10, rate:22000, size:2800, beds:4, category:'Residential', status:'Ready', handover:2026 },
@@ -21,11 +23,11 @@ export const seed = {
     { projectId:'p1', mouza:'Joar Sahara', dag:'1204', khatiyan:'587', landownerShare:45, developerShare:55, deedNo:'DL-4521', katha:12, mutation:'Mutated', signingMoney:6000000, agreement:'JV signed 2025' },
     { projectId:'p2', mouza:'Gulshan', dag:'88', khatiyan:'112', landownerShare:50, developerShare:50, deedNo:'DL-0932', katha:15, mutation:'Mutated', signingMoney:7500000, agreement:'JV signed 2025' },
     { projectId:'p3', mouza:'Agrabad', dag:'3321', khatiyan:'940', landownerShare:40, developerShare:60, deedNo:'DL-7710', katha:20, mutation:'Pending', signingMoney:10000000, agreement:'JV signed 2025' }],
-  leads: [
-    { name:'Farhana Akter', phone:'01711-000111', interest:'p1', stage:'Site Visit', budget:15000000 },
-    { name:'Imran Chowdhury', phone:'01819-000222', interest:'p2', stage:'Negotiation', budget:65000000 },
-    { name:'Shahin Alam', phone:'01912-000333', interest:'p3', stage:'New', budget:18000000 }],
-  bookings: [{ id:'b1', clientId:'u6', unitId:'p1-A-202', total:15360000, bookingMoney:1500000, date:'2026-03-10' }],
+  leads: <Lead[]>[
+    { id:'L0', source:'Facebook', followUp:'2026-12-24', name:'Farhana Akter', phone:'01711-000111', interest:'p1', stage:'SITE_VISIT', budget:15000000 },
+    { id:'L1', source:'Referral', followUp:'2026-12-30', name:'Imran Chowdhury', phone:'01819-000222', interest:'p2', stage:'NEGOTIATION', budget:65000000 },
+    { id:'L2', source:'Property Fair', followUp:'2026-12-29', name:'Shahin Alam', phone:'01912-000333', interest:'p3', stage:'NEW', budget:18000000 }],
+  bookings: <Booking[]>[{ salesId:'u2', id:'b1', clientId:'u6', unitId:'p1-A-202', total:15360000, bookingMoney:1500000, date:'2026-03-10' }],
   installments: [
     { bookingId:'b1', no:1, due:'2026-06-10', amount:1155000, status:'PAID' },
     { bookingId:'b1', no:2, due:'2026-09-10', amount:1155000, status:'PAID' },
@@ -42,7 +44,9 @@ export const seed = {
   tickets: [{ id:'T-12', unitId:'p1-A-202', issue:'Water seepage in bathroom', priority:'High', status:'OPEN' }],
   company: { name:'EstateBD', phone:'+880 1700-000000', email:'hello@estatebd.com', address:'Bashundhara R/A, Dhaka', utility:350000, parkingCharge:500000 },
   commissions: [{ role:'SALES', percent:1 }],
-  parkingSlots: [{ projectId:'p1', code:'B1-01', unitId:'p1-A-202' }],
+  parkingSlots: [{ projectId:'p1', code:'B1-01', unitId:'p1-A-202' }, { projectId:'p1', code:'B1-02', unitId:'' }, { projectId:'p1', code:'B1-03', unitId:'' }, { projectId:'p2', code:'B1-01', unitId:'' }, { projectId:'p3', code:'B1-01', unitId:'' }],
+  holds: <{ unitId:string; by:string; prospect:string; until:number }[]>[],
+  targets: [{ userId:'u2', target:100000000 }],
   auditLogs: [{ at:'2026-12-27T00:00:00Z', user:'System', action:'Demo data created' }],
 }
 export type EstateData = typeof seed
