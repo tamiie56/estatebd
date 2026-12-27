@@ -18,3 +18,24 @@ header, nav, footer, .no-print { display: none !important; }
 .print-target, .print-target * { visibility: visible; } .print-target { position: absolute; inset: 0 0 auto 0; }
 body:has(.print-target) .receipt:not(.print-target) { display: none; }
 }
+@media screen {
+.panel { --bg:#f1f1f1; --side:#ebebeb; --card:#fff; --line:#e3e3e3; --text:#303030; --head:#f7f7f7; background:var(--bg); color:var(--text); font-size:13.5px; }
+.dark .panel { --bg:#111213; --side:#18191a; --card:#202123; --line:#37383a; --text:#e3e3e3; --head:#292a2c; }
+.panel aside { background:var(--side); border-right:1px solid var(--line); }
+.panel .side { display:flex; align-items:center; gap:10px; padding:6px 12px; border-radius:8px; font-weight:500; }
+.panel .side:hover { background:var(--head); } .panel .side.on { background:var(--card); font-weight:700; box-shadow:0 1px 2px #0002; }
+.panel main nav, .panel main h1 { display:none; }
+.panel main .bg-white, .panel main .field, .panel main select, .panel header details > div { background:var(--card); color:var(--text); }
+.panel main .border, .panel main .border-t, .panel main .border-b, .panel main .field, .panel main thead { border-color:var(--line); }
+.panel main .rounded-lg { border-radius:12px; box-shadow:0 1px 0 #0000000f, 0 1px 3px #0000000f; }
+.panel main .border-l-4 { border-left-width:1px; border-left-color:var(--line); }
+.panel main thead { background:var(--head); font-size:12px; } .panel main tbody tr:hover { background:var(--head); }
+.panel main .bg-slate-100, .panel main .bg-ice { background:var(--side); }
+.panel main .field { border-radius:8px; padding:6px 10px; }
+.panel main .btn { background:#303030; border-radius:8px; padding:6px 14px; font-size:13px; box-shadow:inset 0 -2px 0 #0006; }
+.dark .panel main .btn { background:#e3e3e3; color:#1a1a1a; }
+.panel main .text-brand { color:#005bd3; } .dark .panel main .text-brand { color:#8ab8ff; }
+.panel header button[aria-label^="Search"] { display:flex; gap:8px; align-items:center; margin:0 0 0 auto; background:#303030; border:1px solid #555; border-radius:8px; padding:5px 12px; color:#b5b5b5; }
+@media (min-width:768px) { .panel header button[aria-label^="Search"] { width:22rem; } .panel header button[aria-label^="Search"]::after { content:"Search  (Ctrl K)"; } }
+.panel header details { margin:0; }
+}
