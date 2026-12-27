@@ -13,7 +13,7 @@ export default function Landowner() {
       ['Agree the share', 'Unit share and signing money are discussed and written down.'],
       ['Build and hand over', 'Approval, construction and delivery of your units.'],
     ]} />
-    <section className="bg-ice py-20"><div className="mx-auto grid max-w-6xl gap-12 px-4 lg:grid-cols-2">
+    <section className="bg-ice py-20"><div className="mx-auto grid max-w-site gap-12 px-4 lg:grid-cols-2">
       <div>
         <h2 className="text-3xl font-bold tracking-tight">Keep these ready</h2>
         <ul className="mt-6 divide-y divide-slate-300/60">

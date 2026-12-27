@@ -11,7 +11,7 @@ export default function ReadyFlats() {
   const ready = state.projects.filter(p => p.status === 'Ready')
   return (<>
     <PageHero title="Ready flats" text="Finished homes you can walk through before you decide." src={exteriors[2]} />
-    <section className="mx-auto max-w-6xl px-4 py-16">
+    <section className="mx-auto max-w-site px-4 py-16">
       {!ready.length && <p>No ready flats right now. <Link to="/ongoing" className="text-brand underline">See ongoing projects</Link></p>}
       {ready.map(p => {
         const free = state.units.filter(u => u.projectId === p.id && u.status === 'AVAILABLE')

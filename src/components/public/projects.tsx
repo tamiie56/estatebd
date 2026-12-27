@@ -34,7 +34,7 @@ export function SearchBar({ className = '' }: { className?: string }) {
 
 export function ProjectCards({ list }: { list: ProjectItem[] }) {
   const t = useT()
-  return (<div className="grid gap-6 md:grid-cols-3">
+  return (<div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
     {list.map(p => <Link key={p.id} to={`/projects/${p.id}`} className="group relative block overflow-hidden rounded-2xl bg-night text-white">
       <Cover seed={p.i} alt={p.name} className="h-[28rem] transition duration-700 group-hover:scale-105 motion-reduce:transform-none" />
       <div className="absolute inset-0 bg-gradient-to-t from-night via-night/30 to-transparent" />

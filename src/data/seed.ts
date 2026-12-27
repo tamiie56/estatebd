@@ -8,6 +8,7 @@ const projects = [
   { id:'p1', name:'Meghna Residential Tower', type:'Residential Tower', location:'Bashundhara R/A, Dhaka', towers:['A','B'], floors:8, rate:9500, size:1450, beds:3, category:'Residential', status:'Ongoing', handover:2028 },
   { id:'p2', name:'Gulshan Lakeview Condo', type:'Luxury Condo', location:'Gulshan 2, Dhaka', towers:['A'], floors:10, rate:22000, size:2800, beds:4, category:'Residential', status:'Ready', handover:2026 },
   { id:'p3', name:'Agrabad Trade Plaza', type:'Commercial Plaza', location:'Agrabad, Chattogram', towers:['A'], floors:9, rate:14000, size:1200, beds:0, category:'Commercial', status:'Upcoming', handover:2030 },
+  { id:'p4', name:'Uttara Garden Residence', type:'Residential Tower', location:'Uttara Sector 4, Dhaka', towers:['A'], floors:7, rate:11000, size:1600, beds:3, category:'Residential', status:'Upcoming', handover:2029 },
 ]
 const cycle: UnitStatus[] = ['AVAILABLE','SOLD','AVAILABLE','BOOKED','LANDOWNER_SHARE','AVAILABLE','TEMP_LOCKED']
 const units: Unit[] = projects.flatMap(p => p.towers.flatMap(tower => Array.from({length:p.floors}, (_,f) =>
@@ -22,7 +23,8 @@ export const seed = {
   landRecords: [
     { projectId:'p1', mouza:'Joar Sahara', dag:'1204', khatiyan:'587', landownerShare:45, developerShare:55, deedNo:'DL-4521', katha:12, mutation:'Mutated', signingMoney:6000000, agreement:'JV signed 2025' },
     { projectId:'p2', mouza:'Gulshan', dag:'88', khatiyan:'112', landownerShare:50, developerShare:50, deedNo:'DL-0932', katha:15, mutation:'Mutated', signingMoney:7500000, agreement:'JV signed 2025' },
-    { projectId:'p3', mouza:'Agrabad', dag:'3321', khatiyan:'940', landownerShare:40, developerShare:60, deedNo:'DL-7710', katha:20, mutation:'Pending', signingMoney:10000000, agreement:'JV signed 2025' }],
+    { projectId:'p3', mouza:'Agrabad', dag:'3321', khatiyan:'940', landownerShare:40, developerShare:60, deedNo:'DL-7710', katha:20, mutation:'Pending', signingMoney:10000000, agreement:'JV signed 2025' },
+    { projectId:'p4', mouza:'Uttara', dag:'512', khatiyan:'276', landownerShare:45, developerShare:55, deedNo:'DL-8842', katha:10, mutation:'Pending', signingMoney:5000000, agreement:'JV signed 2026' }],
   leads: <Lead[]>[
     { id:'demo-contacted', name:'Rezaul Karim', phone:'01611-000777', interest:'p1', stage:'CONTACTED', budget:16000000, source:'Walk-in', followUp:'2027-01-03' },
     { id:'demo-booked', name:'Mahmud Hasan', phone:'01715-000888', interest:'p1', stage:'BOOKED', budget:15500000, source:'Referral', followUp:'' },

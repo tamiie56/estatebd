@@ -9,7 +9,7 @@ export default function BookVisit() {
   const t = useT()
   return (<>
     <PageHero title={t('Book a visit')} text="Leave your number and our sales team will arrange a time." src={exteriors[1]} />
-    <section id="visit" className="mx-auto grid max-w-6xl items-start gap-12 px-4 py-20 md:grid-cols-2">
+    <section id="visit" className="mx-auto grid max-w-site items-start gap-12 px-4 py-20 md:grid-cols-2">
       <Cover src={visitPhoto} className="h-[28rem] rounded-2xl" />
       <div><h2 className="mb-6 text-3xl font-bold tracking-tight">Your details</h2><LeadForm interest="General" /></div>
     </section>

@@ -12,7 +12,7 @@ export default function Ongoing() {
   const list = useProjects().filter(p => p.status !== 'Ready')
   return (<>
     <PageHero title="Under construction" text="Follow the progress of ongoing projects and see what is coming next." src={landPhoto} />
-    <section className="mx-auto max-w-6xl space-y-8 px-4 py-16">
+    <section className="mx-auto max-w-site space-y-8 px-4 py-16">
       {!list.length && <p>No ongoing projects right now.</p>}
       {list.map(p => {
         const last = state.siteUpdates.filter(s => s.projectId === p.id).sort((a, b) => b.date.localeCompare(a.date))[0]

@@ -1,10 +1,19 @@
+import { Link } from 'react-router-dom'
+import { Phone, Plus } from 'lucide-react'
+import { useEstate } from '../../context/EstateContext'
 export default function Faq({ title = 'Common questions', items }: { title?: string; items: [string, string][] }) {
-  return (<section className="mx-auto grid max-w-6xl gap-10 px-4 py-20 lg:grid-cols-[1fr_1.6fr]">
-    <h2 className="text-3xl font-bold tracking-tight">{title}</h2>
-    <div className="divide-y divide-slate-300/60">
-      {items.map(([q, a]) => <details key={q} className="group py-4">
-        <summary className="flex cursor-pointer list-none justify-between gap-4 text-lg font-semibold">{q}<span aria-hidden className="text-growth transition-transform group-open:rotate-45">+</span></summary>
-        <p className="mt-2 max-w-prose text-slate-600">{a}</p>
+  const { state: { company } } = useEstate()
+  return (<section className="mx-auto grid max-w-site gap-6 px-4 py-20 lg:grid-cols-[1fr_2fr]">
+    <div className="flex flex-col rounded-3xl bg-brand p-8 text-white">
+      <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{title}</h2>
+      <p className="mt-3 text-white/80">Did not find your answer? Talk to the sales team.</p>
+      <a href={`tel:${company.phone.replace(/[^+\d]/g, '')}`} className="mt-auto flex items-center gap-3 pt-8 text-xl font-bold"><Phone size={20} />{company.phone}</a>
+      <Link to="/contact" className="mt-4 self-start rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-slate-900">Send a message</Link>
+    </div>
+    <div className="space-y-3">
+      {items.map(([q, a], i) => <details key={q} open={i === 0} className="group rounded-2xl border bg-white px-6 py-5 open:border-growth">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold [&::-webkit-details-marker]:hidden">{q}<span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-growth/15 text-growth transition-transform group-open:rotate-45"><Plus size={18} /></span></summary>
+        <p className="mt-3 max-w-prose text-slate-600">{a}</p>
       </details>)}
     </div>
   </section>)

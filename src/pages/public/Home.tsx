@@ -1,8 +1,8 @@
-import { landPhoto, visitPhoto, interiors } from '../../data/photos'
+import { landPhoto, visitPhoto, interiors, exteriors } from '../../data/photos'
 import { useT } from '../../prefs'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Building2, Calculator, FileCheck2, KeyRound, LandPlot, Wrench } from 'lucide-react'
+import { ArrowUpRight, Building2, Calculator, Check, FileCheck2, KeyRound, LandPlot, MapPin, Wallet, Wrench } from 'lucide-react'
 import HeroVideo from '../../components/public/HeroVideo'
 import Cover from '../../components/public/Cover'
 import Faq from '../../components/public/Faq'
@@ -16,63 +16,108 @@ const services = [
   [Calculator, 'Installment plans', 'Estimate your monthly payment on any project page before you book.', '/projects/p1#emi'],
   [Wrench, 'After handover care', 'Raise a maintenance request and follow it from your client portal.', '/about'],
 ] as const
-const areas = [['Bashundhara R/A', 'Dhaka'], ['Gulshan', 'Dhaka'], ['Agrabad', 'Chattogram']]
+const areas = [['Bashundhara R/A', 'Dhaka', 'p1'], ['Gulshan', 'Dhaka', 'p2'], ['Agrabad', 'Chattogram', 'p3'], ['Uttara', 'Dhaka', 'p4']]
+const steps = [
+  [MapPin, 'Visit the site', 'See the location, the building and the available units in person.'],
+  [FileCheck2, 'Book your unit', 'Pay the booking money and receive your allotment letter.'],
+  [Wallet, 'Pay in installments', 'Follow your schedule and receipts in the client portal.'],
+  [KeyRound, 'Take handover', 'Check the finishing, collect the keys and complete registration.'],
+] as const
+const h2 = 'text-3xl font-bold tracking-tight sm:text-5xl'
 
 export default function Home() {
   const t = useT()
   const list = useProjects()
   return (<>
-    <header className="relative flex min-h-screen flex-col justify-end bg-night text-white supports-[height:100svh]:min-h-[100svh]">
+    <header className="relative flex min-h-screen flex-col justify-center bg-night text-white supports-[height:100svh]:min-h-[100svh]">
       <HeroVideo />
-      <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} className="relative mx-auto w-full max-w-6xl px-4 pb-12 pt-36">
-        <h1 className="max-w-3xl text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">{t('Homes and workplaces, built to be handed over')}</h1>
-        <p className="mt-5 max-w-xl text-lg text-white/80">{t('Explore our projects in Dhaka and Chattogram.')}</p>
-        <SearchBar className="mt-8" />
+      <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} className="relative mx-auto w-full max-w-site px-4 pb-12 pt-24">
+        <h1 className="max-w-5xl text-5xl font-bold leading-[1.05] tracking-tight sm:text-7xl lg:text-[5.5rem]">{t('Homes and workplaces, built to be handed over')}</h1>
+        <p className="mt-6 max-w-2xl text-xl text-white/85 sm:text-2xl">{t('Explore our projects in Dhaka and Chattogram.')}</p>
+        <SearchBar className="mt-10" />
       </motion.div>
     </header>
 
-    <section className="mx-auto max-w-6xl px-4 py-24">
+    <section className="mx-auto max-w-site px-4 py-24">
       <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
         <h2 className="text-3xl font-bold tracking-tight sm:text-5xl">{t('Featured projects')}</h2>
         <Link to="/projects" className="font-semibold text-brand underline underline-offset-4">See all projects</Link>
       </div>
-      <ProjectCards list={list.slice(0, 3)} />
+      <ProjectCards list={list.slice(0, 4)} />
     </section>
 
-    <section className="bg-ice py-24"><div className="mx-auto max-w-6xl px-4">
-      <h2 className="mb-10 text-3xl font-bold tracking-tight sm:text-5xl">What we do</h2>
-      <div className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
-        {services.map(([Icon, title, text, to]) => <Link key={title} to={to} className="group border-t border-slate-300/60 py-7">
-          <Icon className="text-growth" size={28} />
-          <h3 className="mt-4 text-xl font-bold group-hover:text-brand">{title}</h3>
+    <section className="bg-ice py-24"><div className="mx-auto max-w-site px-4">
+      <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+        <h2 className={h2}>What we do</h2>
+        <p className="max-w-md text-slate-600">From the first site visit to maintenance after you move in.</p>
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <Link to={services[0][3]} className="group relative flex min-h-[24rem] flex-col justify-end overflow-hidden rounded-3xl bg-night p-8 text-white sm:col-span-2 lg:row-span-2">
+          <Cover src={exteriors[0]} className="absolute inset-0 h-full transition duration-700 group-hover:scale-105 motion-reduce:transform-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-night via-night/40 to-transparent" />
+          <div className="relative">
+            <Building2 size={34} />
+            <h3 className="mt-4 text-3xl font-bold">{services[0][1]}</h3>
+            <p className="mt-2 max-w-md text-white/85">{services[0][2]}</p>
+          </div>
+        </Link>
+        {services.slice(1, 5).map(([Icon, title, text, to]) => <Link key={title} to={to} className="group flex flex-col rounded-3xl border bg-white p-6 transition-colors hover:border-growth">
+          <div className="flex items-start justify-between"><span className="grid h-12 w-12 place-items-center rounded-2xl bg-growth/15 text-growth"><Icon size={24} /></span><ArrowUpRight className="text-slate-400 group-hover:text-growth" /></div>
+          <h3 className="mt-10 text-xl font-bold">{title}</h3>
           <p className="mt-2 text-slate-600">{text}</p>
         </Link>)}
+        <Link to={services[5][3]} className="flex flex-wrap items-center gap-5 rounded-3xl bg-brand p-6 text-white sm:col-span-2 lg:col-span-4">
+          <Wrench size={28} />
+          <h3 className="text-xl font-bold">{services[5][1]}</h3>
+          <p className="flex-1 text-white/85">{services[5][2]}</p>
+          <ArrowUpRight />
+        </Link>
       </div>
     </div></section>
 
-    <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-24 lg:grid-cols-2">
-      <div>
-        <h2 className="text-3xl font-bold tracking-tight sm:text-5xl">Where we build</h2>
-        <p className="mt-4 max-w-md text-slate-600">Pick a neighbourhood to see the projects there.</p>
-        <ul className="mt-8 divide-y divide-slate-300/60">
-          {areas.map(([area, city]) => <li key={area}><Link to={`/projects?location=${city}`} className="flex justify-between py-4 hover:text-brand"><b className="text-xl">{area}</b><span className="text-slate-500">{city}</span></Link></li>)}
-        </ul>
+    <section className="mx-auto max-w-site px-4 py-24">
+      <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+        <h2 className={h2}>Where we build</h2>
+        <p className="text-slate-600">Pick a neighbourhood to see the project there.</p>
       </div>
-      <div className="grid grid-cols-2 gap-3">
-        <Cover src={interiors[0]} alt="Living room interior" className="h-80 rounded-2xl" />
-        <Cover src={interiors[1]} alt="Apartment interior" className="mt-10 h-80 rounded-2xl" />
+      <div className="flex flex-col gap-4 lg:h-[30rem] lg:flex-row">
+        {areas.map(([area, city, id], i) => <Link key={area} to={`/projects/${id}`} className="group relative h-56 overflow-hidden rounded-3xl bg-night text-white transition-[flex-grow] duration-500 motion-reduce:transition-none lg:h-auto lg:flex-1 lg:hover:grow-[2.2] lg:focus-visible:grow-[2.2]">
+          <Cover src={[interiors[0], interiors[1], exteriors[2], interiors[2]][i]} className="absolute inset-0 h-full" />
+          <div className="absolute inset-0 bg-gradient-to-t from-night/90 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-6">
+            <div><h3 className="text-2xl font-bold">{area}</h3><p className="text-white/80">{city}</p></div>
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-growth"><ArrowUpRight size={20} /></span>
+          </div>
+        </Link>)}
       </div>
     </section>
 
-    <section className="bg-ice py-24"><div className="mx-auto grid max-w-6xl gap-12 px-4 lg:grid-cols-[1fr_1.4fr]">
-      <h2 className="text-3xl font-bold tracking-tight sm:text-5xl">From first visit to your keys</h2>
-      <ol className="divide-y divide-slate-300/60">{[['Visit the site', 'See the location, the building and the available units in person.'], ['Book your unit', 'Pay the booking money and receive your allotment letter.'], ['Pay in installments', 'Follow your schedule and receipts in the client portal.'], ['Take handover', 'Check the finishing, collect the keys and complete registration.']].map(([title, text], i) =>
-        <li key={title} className="flex gap-6 py-6"><span className="text-3xl font-light text-growth">{i + 1}</span><div><h3 className="text-xl font-bold">{title}</h3><p className="mt-1 text-slate-600">{text}</p></div></li>)}</ol>
+    <section className="bg-night py-24 text-white"><div className="mx-auto max-w-site px-4">
+      <h2 className={h2}>From first visit to your keys</h2>
+      <ol className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+        {steps.map(([Icon, title, text], i) => <li key={title} className="relative">
+          {i < 3 && <span aria-hidden className="absolute left-20 right-0 top-8 hidden border-t-2 border-dashed border-white/20 lg:block" />}
+          <span className="grid h-16 w-16 place-items-center rounded-2xl bg-growth"><Icon size={28} /></span>
+          <p className="mt-6 text-sm text-white/60">Step {i + 1}</p>
+          <h3 className="mt-1 text-2xl font-bold">{title}</h3>
+          <p className="mt-2 max-w-xs text-white/75">{text}</p>
+        </li>)}
+      </ol>
     </div></section>
 
-    <section className="relative overflow-hidden bg-night text-white">
-      <Cover src={landPhoto} className="absolute inset-0 h-full opacity-40" />
-      <div className="relative mx-auto max-w-6xl px-4 py-32"><h2 className="max-w-xl text-4xl font-bold tracking-tight sm:text-5xl">Own land? Build it with us</h2><p className="my-6 max-w-md text-white/85">Share your plot details and we will discuss a joint venture based on your land documents.</p><Link to="/landowner" className="inline-block rounded-full bg-white px-6 py-3 font-semibold text-slate-900">Send land details</Link></div>
+    <section className="mx-auto max-w-site px-4 pt-24">
+      <div className="grid overflow-hidden rounded-3xl bg-[#10331a] text-white lg:grid-cols-[1.2fr_1fr]">
+        <div className="p-8 sm:p-14">
+          <h2 className={h2}>Own land? Build it with us</h2>
+          <p className="mt-4 max-w-lg text-lg text-white/85">Share your plot details and we will discuss a joint venture based on your land documents.</p>
+          <ul className="mt-8 space-y-4">
+            {[['You bring', 'the land and its documents'], ['We handle', 'design, approval and construction'], ['You receive', 'your agreed share of the building']].map(([a, b]) =>
+              <li key={a} className="flex items-center gap-3"><span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-growth"><Check size={16} /></span><span><b>{a}</b> {b}</span></li>)}
+          </ul>
+          <Link to="/landowner" className="mt-10 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-slate-900"><LandPlot size={18} />Send land details</Link>
+        </div>
+        <Cover src={landPhoto} className="h-64 lg:h-full" />
+      </div>
     </section>
 
     <Faq items={[
@@ -82,9 +127,16 @@ export default function Home() {
       ['How do I check which units are free?', 'Open any project page. The unit grid shows available, booked and sold units.'],
     ]} />
 
-    <section className="bg-ice py-20"><div className="mx-auto grid max-w-6xl items-center gap-10 px-4 md:grid-cols-2">
-      <Cover src={visitPhoto} className="h-72 rounded-2xl" />
-      <div><h2 className="text-3xl font-bold tracking-tight sm:text-4xl">See it in person</h2><p className="my-4 max-w-md text-slate-600">Choose a project and we will walk you through the building and the units.</p><Link to="/book-visit" className="btn inline-block rounded-full px-6 py-3">{t('Book a Visit')}</Link></div>
-    </div></section>
+    <section className="mx-auto max-w-site px-4 pb-24">
+      <div className="relative flex min-h-[30rem] items-end overflow-hidden rounded-3xl bg-night p-4 sm:p-8 lg:items-center lg:justify-end">
+        <Cover src={visitPhoto} className="absolute inset-0 h-full" />
+        <div className="relative w-full max-w-md rounded-3xl bg-white p-8 text-ink shadow-2xl">
+          <h2 className="text-3xl font-bold tracking-tight">See it in person</h2>
+          <p className="mt-3 text-slate-600">Choose a project and we will walk you through the building and the units.</p>
+          <ul className="my-6 space-y-2">{['Tour the site with our team', 'Compare available units', 'Get the price and payment plan'].map(x => <li key={x} className="flex gap-3"><Check className="text-growth" />{x}</li>)}</ul>
+          <Link to="/book-visit" className="btn block rounded-full py-3 text-center">{t('Book a Visit')}</Link>
+        </div>
+      </div>
+    </section>
   </>)
 }
