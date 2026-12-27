@@ -15,11 +15,11 @@ export default function Pipeline() {
   return (<>
     <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
       <p className="font-semibold text-red-600">{s.leads.filter(late).length} overdue follow-ups</p>
-      <label className="text-sm">Source <select value={source} onChange={e => setSource(e.target.value)} className="field"><option value="">All</option>{sources.map(x => <option key={x}>{x}</option>)}</select></label>
+      <label className="flex items-center gap-2 text-sm">Source <select value={source} onChange={e => setSource(e.target.value)} className="field !w-44"><option value="">All</option>{sources.map(x => <option key={x}>{x}</option>)}</select></label>
     </div>
-    <div className="mb-8 flex gap-3 overflow-x-auto pb-2">{stages.map(stage => <section key={stage} className="w-60 shrink-0 rounded-lg bg-slate-100 p-2">
-      <h2 className="mb-2 text-sm font-bold">{stage.replace('_', ' ')} ({list.filter(l => l.stage === stage).length})</h2>
-      {list.filter(l => l.stage === stage).map(l => <article key={l.id} className={`mb-2 space-y-1 rounded border bg-white p-2 text-xs ${late(l) ? 'border-red-500' : ''}`}>
+    <div className="mb-6 grid items-start gap-3 grid-cols-[repeat(auto-fit,minmax(min(100%,12.5rem),1fr))]">{stages.map(stage => <section key={stage} className="min-w-0 rounded-xl bg-slate-100 p-2">
+      <h2 className="flex justify-between px-1 py-1 text-sm font-bold capitalize">{stage.replace('_', ' ').toLowerCase()}<span className="rounded-full bg-white px-2 text-xs">{list.filter(l => l.stage === stage).length}</span></h2>
+      {list.filter(l => l.stage === stage).map(l => <article key={l.id} className={`mt-2 space-y-1 break-words rounded-lg border bg-white p-2 text-xs ${late(l) ? 'border-red-500' : ''}`}>
         <p className="text-sm font-bold">{l.name}</p>
         <p><a href={`tel:${l.phone}`} className="text-brand underline">{l.phone}</a>, {l.source}</p>
         <p>{s.projects.find(p => p.id === l.interest)?.name ?? l.interest} {l.unit}</p>
@@ -27,7 +27,7 @@ export default function Pipeline() {
         {l.note && <p>{l.type}: {l.note}</p>}
         <label className="block">Follow-up {late(l) && <b className="text-red-600">overdue</b>}<input type="date" value={l.followUp} onChange={e => update(l.id, { followUp: e.target.value }, `Follow-up set: ${l.name}`)} className="field" /></label>
         {l.stage !== 'BOOKED' && <>
-          <select aria-label="Stage" value={l.stage} onChange={e => update(l.id, { stage: e.target.value }, `Lead moved: ${l.name}`)} className="field">{stages.filter(x => x !== 'BOOKED').map(x => <option key={x}>{x}</option>)}</select>
+          <select aria-label="Stage" value={l.stage} onChange={e => update(l.id, { stage: e.target.value }, `Lead moved: ${l.name}`)} className="field">{stages.filter(x => x !== 'BOOKED').map(x => <option key={x} value={x}>{x.replace('_', ' ')}</option>)}</select>
           <Link to={`/sales/new-booking?lead=${l.id}`} className="block font-semibold text-brand underline">Book a unit</Link>
         </>}
       </article>)}
