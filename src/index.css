@@ -57,3 +57,9 @@ label:not(.flex) > .field, label:not(.flex) > select, label:not(.flex) > input:n
 .panel main tr.bg-red-50 td:nth-child(6) { color: #dc2626; font-weight: 600; }
 .dark .panel main tr.bg-red-50 { background: transparent; color: inherit; }
 }
+/* public website */
+.site { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+.site nav.solid [class*="text-white"].bg-brand { color: #fff; }
+.dark .site nav.solid { background: #0f172ae6; color: #e2e8f0; }
+.site #visit .field { border-radius: 12px; padding: 12px 14px; }
+.site #visit .btn { border-radius: 9999px; padding: 12px; }
