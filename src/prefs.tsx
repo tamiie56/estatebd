@@ -18,5 +18,10 @@ export function ThemeToggle() {
 }
 export function LangToggle() {
   const bnOn = use('lang') === 'bn'
-  return <button className="text-sm font-semibold" aria-label={bnOn ? 'Switch to English' : 'Switch to Bangla'} title={bnOn ? 'Switch to English' : 'Switch to Bangla'} onClick={() => set('lang', bnOn ? 'en' : 'bn')}><span><span className={bnOn ? 'font-extrabold text-growth' : 'opacity-60'}>B</span>/<span className={bnOn ? 'opacity-60' : 'font-extrabold text-growth'}>E</span></span></button>
+  const side = (on: boolean) => `relative z-10 w-9 text-center transition-colors ${on ? 'text-white' : 'opacity-70'}`
+  return (<button role="switch" aria-checked={bnOn} aria-label="Bangla language" title={bnOn ? 'Switch to English' : 'Switch to Bangla'} onClick={() => set('lang', bnOn ? 'en' : 'bn')}
+    className="relative inline-flex shrink-0 items-center rounded-full border border-slate-400/60 p-0.5 text-xs font-bold leading-6">
+    <span aria-hidden className={`absolute left-0.5 top-0.5 h-6 w-9 rounded-full bg-growth transition-transform motion-reduce:transition-none ${bnOn ? 'translate-x-9' : ''}`} />
+    <span className={side(!bnOn)}>EN</span><span className={side(bnOn)}>বাং</span>
+  </button>)
 }

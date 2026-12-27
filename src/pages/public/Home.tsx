@@ -62,7 +62,7 @@ export default function Home() {
           </div>
         </Link>
         {services.slice(1, 5).map(([Icon, title, text, to]) => <Link key={title} to={to} className="group flex flex-col rounded-3xl border bg-white p-6 transition-colors hover:border-growth">
-          <div className="flex items-start justify-between"><span className="grid h-12 w-12 place-items-center rounded-2xl bg-growth/15 text-growth"><Icon size={24} /></span><ArrowUpRight className="text-slate-400 group-hover:text-growth" /></div>
+          <div className="flex items-start justify-between"><Icon size={30} className="text-growth" /><ArrowUpRight className="text-slate-400 group-hover:text-growth" /></div>
           <h3 className="mt-10 text-xl font-bold">{title}</h3>
           <p className="mt-2 text-slate-600">{text}</p>
         </Link>)}
