@@ -32,7 +32,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
     <header className="sticky top-0 z-40 flex h-14 border-b">
       <div className={`flex shrink-0 items-center gap-1 px-2 ${hidden ? '' : 'lg:w-60 lg:border-r'}`}>
         <button className="rounded-lg p-1.5" aria-label="Toggle sidebar" onClick={toggle}><Menu size={22} /></button>
-        <Link to="/" className="rounded-lg px-2 text-sm font-semibold">Estate<span className="text-growth">BD</span></Link>
+        <Link to="/" className="flex items-center gap-2 rounded-lg px-1 text-base font-extrabold"><img src="/logo-mark.png" alt="EstateBD" className="h-8" /><span>Estate<span className="text-growth">BD</span></span></Link>
       </div>
       <div className="flex min-w-0 flex-1 items-center gap-3 px-3">
         <p className="hidden shrink-0 md:block"><span className="opacity-60">Main Menu &gt; </span><b>{user?.role === 'CLIENT' ? t(title) : title}</b></p>

@@ -51,3 +51,9 @@ html:has(.panel) { font-size:clamp(16px,1vw,20px); }
 label:not(.flex) > .field, label:not(.flex) > select, label:not(.flex) > input:not([type=checkbox]):not([type=radio]):not([type=file]) { display: block; margin-top: 8px; }
 .panel main label { font-weight: 500; line-height: 1.4; }
 .panel main fieldset legend { font-weight: 500; margin-bottom: 8px; }
+/* plain white tables */
+@media screen {
+.panel:not(.dark *) main table, .panel:not(.dark *) main thead, .panel:not(.dark *) main tbody tr, .panel:not(.dark *) main tbody tr:hover { background: #fff; }
+.panel main tr.bg-red-50 td:nth-child(6) { color: #dc2626; font-weight: 600; }
+.dark .panel main tr.bg-red-50 { background: transparent; color: inherit; }
+}

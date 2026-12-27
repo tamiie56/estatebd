@@ -38,7 +38,7 @@ export default function Page() {
       <button className="btn no-print mt-3" onClick={() => window.print()}>Print or save as PDF</button>
     </div>}
     <h2 className="mb-3 font-bold">{t('Construction progress')}</h2>
-    <ol className="mb-8 border-l-4 border-growth pl-4">{s.siteUpdates.filter(x => pids.includes(x.projectId)).map(x => <li key={x.id} className="mb-4">
+    <ol className="mb-8">{s.siteUpdates.filter(x => pids.includes(x.projectId)).map(x => <li key={x.id} className="mb-4">
       <p className="font-semibold">{x.date}: {x.phase} {x.progress}%</p><p>{x.note}</p>
       {x.photo && <img src={x.photo} alt={`Site photo, ${x.date}`} className="mt-2 max-w-full rounded" />}</li>)}</ol>
     {units.length > 0 && <Form title="Report a maintenance problem" fields={[['unitId','Unit',units], ['issue','What is wrong?'], ['priority','Priority',['Low','Medium','High']]]} onSave={v => save('Ticket submitted', st => ({ tickets: [{ ...v, id: `T-${Date.now()}`, status: 'OPEN' } as typeof st.tickets[number], ...st.tickets] }))} />}
