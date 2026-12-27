@@ -47,3 +47,7 @@ html:has(.panel) { font-size:clamp(16px,1vw,20px); }
 .panel header details { margin:0; }
 }
 @media screen and (max-width:767px) { .panel input, .panel select, .panel textarea { font-size:16px !important; } }
+/* one label-to-field gap for every form */
+label:not(.flex) > .field, label:not(.flex) > select, label:not(.flex) > input:not([type=checkbox]):not([type=radio]):not([type=file]) { display: block; margin-top: 8px; }
+.panel main label { font-weight: 500; line-height: 1.4; }
+.panel main fieldset legend { font-weight: 500; margin-bottom: 8px; }
