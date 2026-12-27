@@ -18,7 +18,7 @@ export default function Pipeline() {
       <label className="flex items-center gap-2 text-sm">Source <select value={source} onChange={e => setSource(e.target.value)} className="field !w-44"><option value="">All</option>{sources.map(x => <option key={x}>{x}</option>)}</select></label>
     </div>
     <div className="mb-6 grid items-start gap-3 grid-cols-[repeat(auto-fit,minmax(min(100%,12.5rem),1fr))]">{stages.map(stage => <section key={stage} className="min-w-0 rounded-xl bg-slate-100 p-2">
-      <h2 className="flex justify-between px-1 py-1 text-sm font-bold capitalize">{stage.replace('_', ' ').toLowerCase()}<span className="rounded-full bg-white px-2 text-xs">{list.filter(l => l.stage === stage).length}</span></h2>
+      <h2 className="px-1 py-1 text-sm font-bold capitalize">{stage.replace('_', ' ').toLowerCase()} ({list.filter(l => l.stage === stage).length})</h2>
       {list.filter(l => l.stage === stage).map(l => <article key={l.id} className={`mt-2 space-y-1 break-words rounded-lg border bg-white p-2 text-xs ${late(l) ? 'border-red-500' : ''}`}>
         <p className="text-sm font-bold">{l.name}</p>
         <p><a href={`tel:${l.phone}`} className="text-brand underline">{l.phone}</a>, {l.source}</p>

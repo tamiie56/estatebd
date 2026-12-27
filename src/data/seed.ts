@@ -24,6 +24,9 @@ export const seed = {
     { projectId:'p2', mouza:'Gulshan', dag:'88', khatiyan:'112', landownerShare:50, developerShare:50, deedNo:'DL-0932', katha:15, mutation:'Mutated', signingMoney:7500000, agreement:'JV signed 2025' },
     { projectId:'p3', mouza:'Agrabad', dag:'3321', khatiyan:'940', landownerShare:40, developerShare:60, deedNo:'DL-7710', katha:20, mutation:'Pending', signingMoney:10000000, agreement:'JV signed 2025' }],
   leads: <Lead[]>[
+    { id:'demo-contacted', name:'Rezaul Karim', phone:'01611-000777', interest:'p1', stage:'CONTACTED', budget:16000000, source:'Walk-in', followUp:'2027-01-03' },
+    { id:'demo-booked', name:'Mahmud Hasan', phone:'01715-000888', interest:'p1', stage:'BOOKED', budget:15500000, source:'Referral', followUp:'' },
+    { id:'demo-lost', name:'Tahmina Sultana', phone:'01511-000999', interest:'p2', stage:'LOST', budget:40000000, source:'Facebook', followUp:'' },
     { id:'L0', source:'Facebook', followUp:'2026-12-24', name:'Farhana Akter', phone:'01711-000111', interest:'p1', stage:'SITE_VISIT', budget:15000000 },
     { id:'L1', source:'Referral', followUp:'2026-12-30', name:'Imran Chowdhury', phone:'01819-000222', interest:'p2', stage:'NEGOTIATION', budget:65000000 },
     { id:'L2', source:'Property Fair', followUp:'2026-12-29', name:'Shahin Alam', phone:'01912-000333', interest:'p3', stage:'NEW', budget:18000000 }],

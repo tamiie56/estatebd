@@ -40,7 +40,6 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
         <div className="ml-auto flex items-center gap-3">
           <ThemeToggle />{user?.role === 'CLIENT' && <LangToggle />}<Bell />
           <span className="flex items-center gap-2 rounded-lg border py-1 pl-1 pr-2"><b className="grid h-6 w-6 place-items-center rounded-md bg-growth text-xs text-night">{user?.name[0]}</b><span className="hidden font-medium sm:block">{user?.name}</span></span>
-          <button aria-label="Sign out" onClick={logout}><LogOut size={18} /></button>
         </div>
       </div>
     </header>
@@ -58,6 +57,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
         <div className="mt-auto space-y-0.5 pt-6">
           {row(['/', 'View website', ExternalLink])}
           {items.filter(i => i[0] === '/admin/settings').map(i => row(i))}
+          <button className="side w-full text-red-600" onClick={logout}><LogOut size={17} />Log out</button>
         </div>
       </aside>
       <motion.main key={user?.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="min-w-0 flex-1 p-4 pb-24 md:p-6 md:pb-24">
