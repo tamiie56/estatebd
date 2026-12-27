@@ -6,6 +6,12 @@ import RoleSwitcher from './components/RoleSwitcher'
 import Home from './pages/public/Home'
 import ProjectDetails from './pages/public/ProjectDetails'
 import Landowner from './pages/public/Landowner'
+import Projects from './pages/public/Projects'
+import Ongoing from './pages/public/Ongoing'
+import ReadyFlats from './pages/public/ReadyFlats'
+import About from './pages/public/About'
+import Contact from './pages/public/Contact'
+import BookVisit from './pages/public/BookVisit'
 import PublicLayout from './components/public/PublicLayout'
 import Auth from './pages/public/Auth'
 import Admin from './pages/admin'
@@ -23,6 +29,12 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/projects/:id" element={<ProjectDetails />} />
         <Route path="/landowner" element={<Landowner />} />
+        <Route path="/projects" element={<Projects />} />
+        <Route path="/ongoing" element={<Ongoing />} />
+        <Route path="/ready-flats" element={<ReadyFlats />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/book-visit" element={<BookVisit />} />
       </Route>
       <Route path="/auth" element={<Auth />} />
       {panels.map(([role, Page]) => <Route key={role} path={`${home[role as Role]}/*`}

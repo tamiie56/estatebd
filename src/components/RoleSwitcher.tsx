@@ -8,7 +8,7 @@ export default function RoleSwitcher() {
   const { switchRole, reset, user } = useEstate()
   const nav = useNavigate()
   const { pathname } = useLocation()
-  if (pathname === '/' || pathname === '/landowner' || pathname.startsWith('/projects')) return null
+  if (['/', '/landowner', '/ongoing', '/ready-flats', '/about', '/contact', '/book-visit'].includes(pathname) || pathname.startsWith('/projects')) return null
   return (<div className="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-2">
     {open && <div className="w-52 rounded-lg bg-night p-2 text-sm text-white shadow-xl">
       {(Object.keys(home) as Role[]).map(r => <button key={r} onClick={() => { switchRole(r); nav(home[r]); setOpen(false) }}
