@@ -19,7 +19,7 @@ export default function Dashboard() {
   const kpis = [['Total projects', s.projects.length], ['Available units', s.units.filter(u => u.status === 'AVAILABLE').length], ['Booked and sold value', bdt(value())],
     ['Total collected', bdt(paid + booking - sum(s.refunds.map(r => r.refundAmount)))], ['Overdue installments', bdt(overdue)], ['Active construction sites', s.projects.filter(p => p.status === 'Ongoing').length]]
   return (<>
-    <div className="mb-6 grid gap-3 sm:grid-cols-3">{kpis.map(([l, v]) => <div key={l} className="rounded-lg border-l-4 border-growth bg-white p-4"><p className="text-sm text-slate-500">{l}</p><p className="text-2xl font-extrabold text-brand">{v}</p></div>)}</div>
+    <div className="mb-4 grid grid-cols-2 gap-1 rounded-lg border bg-white p-2 md:grid-cols-3 xl:grid-cols-6">{kpis.map(([l, v]) => <div key={l} className="metric rounded-lg px-3 py-2"><p className="text-xs font-semibold underline decoration-dotted underline-offset-4 opacity-70">{l}</p><p className="mt-2 text-xl font-bold">{v}</p></div>)}</div>
     <div className="mb-8 grid gap-4 md:grid-cols-2">
       <Bars title="Sales value by project" data={s.projects.map(p => [p.name, value(p.id)])} />
       <Bars title="Collection position" data={[['Booking money', booking], ['Installments paid', paid], ['Overdue', overdue], ['Not yet due', sum(unpaid.filter(i => i.due >= today).map(i => i.amount))]]} />
