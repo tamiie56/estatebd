@@ -21,10 +21,10 @@ export default function Home() {
   })
   const filters: [string, string, string[]][] = [['location','Location',['Dhaka','Chattogram']], ['category','Property type',['Residential','Commercial','Plot']], ['status','Status',['Ongoing','Upcoming','Ready']], ['price','Price range',Object.keys(ranges)]]
   return (<>
-    <header className="relative bg-night text-white">
+    <header className="relative flex min-h-[calc(100vh-4.1rem)] flex-col justify-center bg-night text-white supports-[height:100svh]:min-h-[calc(100svh-4.1rem)]">
       <Cover src={hero} className="absolute inset-0 h-full" />
       <div className="absolute inset-0 bg-gradient-to-r from-night/90 via-night/60 to-night/20" />
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="relative mx-auto max-w-6xl px-4 py-24 lg:py-36">
+      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="relative mx-auto w-full max-w-6xl px-4 py-10">
         <h1 className="max-w-3xl text-4xl font-extrabold sm:text-6xl">{t('Homes and workplaces, built to be handed over')}</h1>
         <p className="mt-4 text-lg">{t('Explore our projects in Dhaka and Chattogram.')}</p>
         <form key={q.toString()} onSubmit={e => { e.preventDefault(); const f = new FormData(e.currentTarget); nav(`/?${new URLSearchParams(f as unknown as Record<string, string>)}#projects`) }}
