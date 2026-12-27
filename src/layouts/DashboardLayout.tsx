@@ -1,3 +1,5 @@
+import CommandPalette from '../components/CommandPalette'
+import { ThemeToggle, LangToggle } from '../prefs'
 import { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
@@ -10,6 +12,9 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
     <header className="flex items-center justify-between gap-3 border-b-4 border-growth bg-white px-4 py-2">
       <Link to="/"><img src="/logo.png" alt="EstateBD" className="h-14" /></Link>
       <div className="flex items-center gap-3 text-sm">
+        <CommandPalette />
+        <ThemeToggle />
+        {user?.role === 'CLIENT' && <LangToggle />}
         <Bell />
         <span><b>{user?.name}</b><br />{user?.role.replace('_', ' ')}</span>
         <button aria-label="Sign out" onClick={logout}><LogOut /></button>

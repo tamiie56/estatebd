@@ -1,3 +1,4 @@
+import { Export } from '../../components/Tools'
 import { useEstate, bdt } from '../../context/EstateContext'
 import DataTable from '../../components/DataTable'
 import Form from '../admin/Form'
@@ -24,6 +25,7 @@ export default function PnL() {
   const max = Math.max(1, out, ...flow.map(f => f.in))
   return (<>
     <DataTable title="Cash income and expense by project" rows={rows} />
+    <Export name="project-pnl" rows={rows} />
     <h2 className="font-bold">12-month cashflow projection</h2>
     <p className="mb-2 text-sm">Green: scheduled installments. Red: expected expense of {bdt(out)} a month (average of the last 6 full months). Overdue amounts from earlier months are not included.</p>
     <div className="mb-8 flex h-48 items-end gap-2 overflow-x-auto rounded-lg border bg-white p-3">{flow.map(f => <div key={f.month} className="flex h-full min-w-[3rem] flex-1 flex-col justify-end" title={`In ${bdt(f.in)}, out ${bdt(out)}`}>

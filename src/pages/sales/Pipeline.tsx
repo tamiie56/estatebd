@@ -1,3 +1,4 @@
+import { Export } from '../../components/Tools'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useEstate, bdt } from '../../context/EstateContext'
@@ -31,6 +32,7 @@ export default function Pipeline() {
         </>}
       </article>)}
     </section>)}</div>
+    <Export name="leads" rows={list} />
     <Form title="Add lead" fields={[['name','Name'], ['phone','Phone'], ['interest','Project',s.projects.map(p => p.name)], ['source','Source',sources], ['followUp','Follow-up date','date'], ['budget','Budget (৳)','number']]}
       onSave={v => save(`Lead added: ${v.name}`, st => ({ leads: [{ ...v, interest: s.projects.find(p => p.name === v.interest)?.id ?? '', id: `L${Date.now()}`, stage: 'NEW' } as typeof st.leads[number], ...st.leads] }))} />
   </>)

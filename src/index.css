@@ -3,3 +3,18 @@ body { @apply bg-ice text-ink antialiased; }
 .btn { @apply rounded-md bg-brand px-4 py-2 font-semibold text-white hover:bg-brand/90; }
 .field { @apply w-full rounded-md border border-slate-300 px-3 py-2; }
 @media print { body * { visibility: hidden; } .receipt, .receipt * { visibility: visible; } .receipt { position: absolute; inset: 0 0 auto 0; border: 0; } .no-print { display: none; } }
+@media screen {
+.dark body, .dark .bg-ice, .dark .bg-slate-100 { background: #0B1120; color: #E2E8F0; }
+.dark .bg-white, .dark .field, .dark select { background: #0F172A; color: #E2E8F0; }
+.dark .text-ink { color: #E2E8F0; } .dark .text-brand { color: #7DB4FF; } .dark .text-slate-500, .dark .text-slate-600 { color: #94A3B8; }
+.dark .border, .dark .border-t, .dark .border-b, .dark .field { border-color: #334155; }
+.dark .bg-amber-50, .dark .bg-amber-100, .dark .bg-amber-300, .dark .bg-orange-100, .dark .bg-orange-200, .dark .bg-violet-100, .dark .bg-violet-200, .dark .bg-slate-200, .dark .bg-slate-300, .dark .bg-red-50 { color: #0F172A; }
+.dark img[alt="EstateBD"] { background: #fff; border-radius: 6px; }
+}
+@media print {
+@page { margin: 12mm; }
+header, nav, footer, .no-print { display: none !important; }
+.overflow-x-auto { overflow: visible !important; } td, th { white-space: normal !important; }
+.print-target, .print-target * { visibility: visible; } .print-target { position: absolute; inset: 0 0 auto 0; }
+body:has(.print-target) .receipt:not(.print-target) { display: none; }
+}

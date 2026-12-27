@@ -1,3 +1,4 @@
+import { Printable } from '../../components/Tools'
 import { FormEvent, useState } from 'react'
 import { useEstate, bdt } from '../../context/EstateContext'
 import { NavLink, Route, Routes } from 'react-router-dom'
@@ -49,7 +50,7 @@ function Site() {
       const bill = { contractor: v.contractor, raBill: `RA-${Date.now().toString().slice(-6)}`, projectId: pid, amount: gross - cut(v.security) - cut(v.ait) - cut(v.vat), status: 'SUBMITTED', progress: v.progress, grossAmount: gross, securityAmount: cut(v.security), aitAmount: cut(v.ait), vatAmount: cut(v.vat) }
       save(`${bill.raBill} submitted`, st => ({ contractorBills: [bill, ...st.contractorBills] }))
     }} />
-    <DataTable title="RA bills (amount is net payable)" rows={s.contractorBills.filter(b => b.projectId === pid)} />
+    <Printable label="Print RA bills"><DataTable title="RA bills (amount is net payable)" rows={s.contractorBills.filter(b => b.projectId === pid)} /></Printable>
     <form onSubmit={post} className="grid gap-3 rounded-lg border bg-white p-4 sm:grid-cols-2">
       <h2 className="font-bold sm:col-span-2">Daily site progress</h2>
       <select name="phase" aria-label="Phase" className="field">{['Piling','Foundation','Structure','Brickwork','Finishing','Handover'].map(x => <option key={x}>{x}</option>)}</select>

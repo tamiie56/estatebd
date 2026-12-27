@@ -1,3 +1,4 @@
+import { Export } from '../../components/Tools'
 import { useState } from 'react'
 import { useEstate, bdt } from '../../context/EstateContext'
 import Form from '../admin/Form'
@@ -14,6 +15,7 @@ export default function Dues() {
     <div className="mb-4 grid gap-3 sm:grid-cols-4">{([['1–30 days', 1, 30], ['31–60 days', 31, 60], ['61–90 days', 61, 90], ['Over 90 days', 91, 1e9]] as const).map(([l, a, b]) =>
       <div key={l} className="rounded-lg border-l-4 border-red-500 bg-white p-3"><p className="text-sm">{l}</p><p className="text-xl font-extrabold">{bdt(open.filter(i => daysLate(i.due) >= a && daysLate(i.due) <= b).reduce((t, i) => t + i.amount, 0))}</p></div>)}</div>
     <label className="mb-3 block text-sm">Late fee % per month (simple, pro-rated daily)<input type="number" min="0" step="0.5" value={rate} onChange={e => setRate(Number(e.target.value))} className="field" /></label>
+    <Export name="due-list" rows={open.map(i => ({ ...who(s, i.bookingId), no: i.no, due: i.due, amount: i.amount, daysLate: daysLate(i.due), lateFee: fee(i) }))} />
     <div className="mb-6 overflow-x-auto rounded-lg border bg-white"><table className="w-full text-left text-sm">
       <thead><tr>{['Unit','Buyer','No.','Due date','Amount','Days late','Late fee'].map(h => <th key={h} className="p-2">{h}</th>)}</tr></thead>
       <tbody>{open.map(i => <tr key={i.bookingId + i.no} className={`border-t ${daysLate(i.due) ? 'bg-red-50' : ''}`}>{[who(s, i.bookingId).unit, who(s, i.bookingId).buyer, i.no, i.due, bdt(i.amount), daysLate(i.due) || 'Upcoming', bdt(fee(i))].map((v, k) => <td key={k} className="whitespace-nowrap p-2">{v}</td>)}</tr>)}</tbody>

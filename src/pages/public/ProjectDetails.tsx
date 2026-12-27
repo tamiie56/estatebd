@@ -42,7 +42,7 @@ export default function ProjectDetails() {
       className={`rounded border p-2 text-xs disabled:cursor-not-allowed ${tone[u.status]} ${picked === u.id ? 'ring-2 ring-brand' : ''}`}><b>{u.id.slice(u.projectId.length + 1)}</b><br />{u.size} sqft<br />{u.status.replace('_', ' ')}</button>)}</div>
     {unit && <p className="mt-3 font-semibold">Selected {unit.id.slice(unit.projectId.length + 1)}: {unit.bedrooms ? `${unit.bedrooms} bed, ` : ''}{unit.facing} facing, {unit.parking} parking, {bdt(unitPrice(unit, state.company))}</p>}
     <div className="grid gap-8 md:grid-cols-2">
-      <div><h2 className={h}>Installment calculator</h2>
+      <div id="emi" className="scroll-mt-24"><h2 className={h}>Installment calculator</h2>
         <div className="space-y-3">{([['Unit price (৳)', total, setPrice], ['Down payment (%)', down, setDown], ['Duration (months)', months, setMonths]] as const).map(([l, v, set]) =>
           <label key={l} className="block text-sm">{l}<input type="number" min="0" value={v} onChange={e => set(Number(e.target.value))} className="field" /></label>)}</div>
         <p className="mt-4 text-2xl font-extrabold text-brand">{bdt(monthly)} per month</p>

@@ -1,3 +1,6 @@
+import { useEffect } from 'react'
+import { useSearchParams } from 'react-router-dom'
+import { Export } from '../../components/Tools'
 import { useState } from 'react'
 import { useEstate, bdt, unitPrice } from '../../context/EstateContext'
 import { Unit, UnitStatus } from '../../data/seed'
@@ -8,8 +11,10 @@ const projectFields: Field[] = [['name','Name'], ['type','Type'], ['location','L
 const unitFields: Field[] = [['tower','Tower'], ['floor','Floor','number'], ['no','Unit no. (e.g. 301)'], ['size','Size (sqft)','number'], ['bedrooms','Bedrooms','number'], ['facing','Facing',['North','South','East','West']], ['pricePerSqft','Rate per sqft','number'], ['parking','Parking count','number'], ['status','Status',Object.keys(colors)]]
 export default function Projects() {
   const { state: s, save } = useEstate()
-  const [pid, setPid] = useState(s.projects[0]?.id ?? '')
-  const [uid, setUid] = useState('')
+  const [q] = useSearchParams()
+  const [pid, setPid] = useState(q.get('p') ?? s.projects[0]?.id ?? '')
+  const [uid, setUid] = useState(q.get('u') ?? '')
+  useEffect(() => { if (q.get('p')) { setPid(q.get('p')!); setUid(q.get('u') ?? '') } }, [q])
   const p = s.projects.find(x => x.id === pid)
   const units = s.units.filter(u => u.projectId === pid)
   const unit = units.find(u => u.id === uid)
@@ -26,6 +31,7 @@ export default function Projects() {
       save(`Project saved: ${v.name}`, st => ({ projects: p ? st.projects.map(x => x.id === id ? next : x) : [...st.projects, next] }))
       setPid(id)
     }} />
+    <Export name="unit-inventory" rows={s.units} />
     {p && <>
       <p className="mb-2 flex flex-wrap gap-2 text-xs">{Object.entries(colors).map(([k, c]) => <span key={k} className={`rounded px-2 py-1 ${c}`}>{k.replace('_', ' ')}</span>)}</p>
       <div className="mb-3 overflow-x-auto">{floors.map(f => <div key={f} className="mb-1 flex items-center gap-1"><b className="w-16 shrink-0 text-sm">Floor {f}</b>

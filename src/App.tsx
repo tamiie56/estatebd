@@ -26,7 +26,7 @@ export default function App() {
       </Route>
       <Route path="/auth" element={<Auth />} />
       {panels.map(([role, Page]) => <Route key={role} path={`${home[role as Role]}/*`}
-        element={user?.role === role ? <DashboardLayout><Page /></DashboardLayout> : <Navigate to={user ? home[user.role] : '/auth'} replace />} />)}
+        element={user && (user.role === role || (user.role === 'ADMIN' && role !== 'CLIENT')) ? <DashboardLayout><Page /></DashboardLayout> : <Navigate to={user ? home[user.role] : '/auth'} replace />} />)}
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
     <RoleSwitcher />

@@ -1,3 +1,4 @@
+import { useT, ThemeToggle, LangToggle } from '../../prefs'
 import { useEffect, useState } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 import { Menu } from 'lucide-react'
@@ -7,6 +8,8 @@ export default function PublicLayout() {
   const { user, logout } = useEstate()
   const [open, setOpen] = useState(false)
   const loc = useLocation()
+  const t = useT()
+  const [help, setHelp] = useState(false)
   useEffect(() => {
     setOpen(false)
     const el = loc.hash && document.getElementById(loc.hash.slice(1))
@@ -18,19 +21,24 @@ export default function PublicLayout() {
         <Link to="/" className="mr-auto"><img src="/logo.png" alt="EstateBD" className="h-14" /></Link>
         <button className="lg:hidden" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}><Menu /></button>
         <div className={`${open ? 'flex' : 'hidden'} order-last w-full flex-col gap-4 text-sm font-semibold lg:order-none lg:mr-auto lg:flex lg:w-auto lg:flex-row`}>
-          {links.map(([l, to]) => <Link key={l} to={to.startsWith('#') ? loc.pathname + loc.search + to : to} className="hover:text-brand">{l}</Link>)}
+          {links.map(([l, to]) => <Link key={l} to={to.startsWith('#') ? loc.pathname + loc.search + to : to} className="hover:text-brand">{t(l)}</Link>)}
         </div>
+        <ThemeToggle /><LangToggle />
         {user ? <details key={loc.key} className="relative text-sm">
           <summary className="cursor-pointer font-semibold">{user.name}</summary>
           <div className="absolute right-0 mt-2 w-40 rounded-md border bg-white p-3 shadow-lg">
             <Link to={home[user.role]} className="block pb-2">My dashboard</Link>
             <button onClick={logout}>Sign out</button>
           </div>
-        </details> : <Link to="/auth" className="text-sm font-semibold text-brand">Sign In</Link>}
-        <Link to="/#visit" className="btn text-sm">Book a Visit</Link>
+        </details> : <Link to="/auth" className="text-sm font-semibold text-brand">{t('Sign In')}</Link>}
+        <Link to="/#visit" className="btn text-sm">{t('Book a Visit')}</Link>
       </div>
     </nav>
     <Outlet />
+    {loc.pathname === '/' && <div className="no-print fixed bottom-4 left-4 z-50 flex flex-col items-start gap-2">
+      {help && <div className="flex flex-col rounded-lg border bg-white p-2 text-sm shadow-xl">{[['Search Ready Flats','/?status=Ready#projects'],['EMI Calculator','/projects/p1#emi'],['Book a Site Visit','/#visit'],['Landowner / JV Inquiry','/landowner'],['Contact Sales','/#contact']].map(([l, to]) => <Link key={l} to={to} onClick={() => setHelp(false)} className="rounded px-3 py-2 hover:bg-brand/10">{t(l)}</Link>)}</div>}
+      <button className="btn shadow-lg" aria-expanded={help} onClick={() => setHelp(!help)}>{t('Quick help')}</button>
+    </div>}
     <footer id="contact" className="bg-night px-4 pb-24 pt-12 text-sm text-slate-300">
       <div className="mx-auto grid max-w-6xl gap-8 sm:grid-cols-3">
         <div><p className="text-xl font-extrabold text-white">Estate<span className="text-growth">BD</span></p><p>Find • Manage • Own</p></div>
