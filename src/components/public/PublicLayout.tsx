@@ -27,7 +27,7 @@ export default function PublicLayout() {
   }, [loc.key])
   return (<div className="site bg-white">
     <nav className={`${home_ ? 'fixed inset-x-0' : 'sticky'} top-0 z-40 border-b transition-colors ${clear ? 'border-white/15 text-white' : 'solid border-slate-200 bg-white/90 backdrop-blur'}`}>
-      <div className="mx-auto flex max-w-site flex-wrap items-center gap-x-3 px-4 py-3">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-3 px-4 py-3">
         <Link to="/" className="mr-auto flex items-center gap-2 text-xl font-extrabold"><img src={clear ? '/logo-mark-light.png' : '/logo-mark.png'} alt="" className="h-9 dark:hidden" /><img src="/logo-mark-light.png" alt="" className="hidden h-9 dark:block" /><span>Estate<span className="text-growth">BD</span></span></Link>
         <div className={`${open ? 'flex' : 'hidden'} order-last w-full flex-col gap-4 py-4 text-sm font-semibold xl:order-none xl:mr-auto xl:flex xl:w-auto xl:flex-row xl:gap-6 xl:py-0`}>
           {links.map(([l, to]) => <NavLink key={l} to={to} end={to === '/'} className={({ isActive }) => `border-b-2 py-1 hover:border-growth/60 xl:whitespace-nowrap ${isActive ? 'border-growth' : 'border-transparent'}`}>{t(l)}</NavLink>)}
@@ -52,12 +52,12 @@ export default function PublicLayout() {
       <button className="btn shadow-lg" aria-expanded={help} onClick={() => setHelp(!help)}>{t('Quick help')}</button>
     </div>}
     <footer className="bg-night pb-24 pt-12 text-sm text-slate-300">
-      <div className="mx-auto grid max-w-site gap-8 px-4 sm:grid-cols-3">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:grid-cols-3">
         <div><p className="flex items-center gap-2 text-xl font-extrabold text-white"><img src="/logo-mark-light.png" alt="" className="h-9" /><span>Estate<span className="text-growth">BD</span></span></p><p className="mt-2">Find, manage and own.</p></div>
         <div className="flex flex-col gap-2"><b className="text-white">Explore</b>{links.slice(1).map(([l, to]) => <Link key={l} to={to}>{l}</Link>)}</div>
         <address className="flex flex-col gap-2 not-italic"><b className="text-white">Contact</b><span>{company.address}</span><span>{company.phone}</span><span>{company.email}</span></address>
       </div>
-      <p className="mx-auto mt-8 flex max-w-site justify-between border-t border-white/10 px-4 pt-4 text-slate-500"><span>© 2026 EstateBD</span><Link to="/auth">Staff Portal</Link></p>
+      <p className="mx-auto mt-8 flex max-w-6xl justify-between border-t border-white/10 px-4 pt-4 text-slate-500"><span>© 2026 EstateBD</span><Link to="/auth">Staff Portal</Link></p>
     </footer>
   </div>)
 }

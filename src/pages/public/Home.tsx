@@ -31,7 +31,7 @@ export default function Home() {
   return (<>
     <header className="relative flex min-h-screen flex-col justify-center bg-night text-white supports-[height:100svh]:min-h-[100svh]">
       <HeroVideo />
-      <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} className="relative mx-auto w-full max-w-site px-4 pb-12 pt-24">
+      <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} className="relative mx-auto w-full max-w-6xl px-4 pb-12 pt-24">
         <h1 className="max-w-5xl text-5xl font-bold leading-[1.05] tracking-tight sm:text-7xl lg:text-[5.5rem]">{t('Homes and workplaces, built to be handed over')}</h1>
         <p className="mt-6 max-w-2xl text-xl text-white/85 sm:text-2xl">{t('Explore our projects in Dhaka and Chattogram.')}</p>
         <SearchBar className="mt-10" />
@@ -116,11 +116,11 @@ export default function Home() {
           </ul>
           <Link to="/landowner" className="mt-10 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-slate-900"><LandPlot size={18} />Send land details</Link>
         </div>
-        <Cover src={landPhoto} className="h-64 lg:h-full" />
+        <div className="relative min-h-[16rem]"><Cover src={landPhoto} className="absolute inset-0 h-full" /></div>
       </div>
     </section>
 
-    <Faq items={[
+    <Faq wide items={[
       ['Can I visit before booking?', 'Yes. Send a visit request and the sales team will fix a time at the project site.'],
       ['Can I pay in installments?', 'Yes. Booking money and down payment come first, then the rest follows a schedule shown in your client portal.'],
       ['What is included in the price?', 'The listed starting price includes the flat, utility connection and parking. Registration costs are separate.'],

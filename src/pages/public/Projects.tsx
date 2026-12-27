@@ -13,12 +13,12 @@ export default function Projects() {
     && (!q.get('status') || p.status === q.get('status')) && (!r || (p.price !== null && p.price >= r[0] && p.price < r[1])))
   return (<>
     <PageHero title="Our projects" text="Residential and commercial projects in Dhaka and Chattogram, with live unit availability." src={exteriors[1]} />
-    <section className="mx-auto max-w-site px-4 py-14">
+    <section className="mx-auto max-w-6xl px-4 py-14">
       <SearchBar className="mb-10 border" />
       <p className="mb-4 text-sm text-slate-500">{list.length} of {all.length} projects{q.toString() && <> · <Link to="/projects" className="text-brand underline">Clear filters</Link></>}</p>
       {list.length ? <ProjectCards list={list} /> : <p>No projects match these filters. Change a filter and search again.</p>}
     </section>
-    <section className="mx-auto max-w-site px-4 pb-20">
+    <section className="mx-auto max-w-6xl px-4 pb-20">
       <h2 className="mb-6 text-3xl font-bold tracking-tight">Compare side by side</h2>
       <div className="overflow-x-auto rounded-lg border bg-white">
         <table className="w-full whitespace-nowrap text-left text-sm">

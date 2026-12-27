@@ -7,7 +7,7 @@ import Cover from '../../components/public/Cover'
 export default function About() {
   return (<>
     <PageHero title="About EstateBD" text="Find, manage and own property with clear prices and clear records." src={exteriors[0]} />
-    <section className="mx-auto grid max-w-site items-center gap-12 px-4 py-20 lg:grid-cols-2">
+    <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 lg:grid-cols-2">
       <div>
         <h2 className="text-3xl font-bold tracking-tight">One place from booking to handover</h2>
         <p className="mt-4 text-slate-600">EstateBD develops residential and commercial property in Dhaka and Chattogram. Buyers can see unit availability and price before they talk to anyone.</p>

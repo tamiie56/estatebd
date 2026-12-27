@@ -23,7 +23,7 @@ export default function ProjectDetails() {
   const total = price ?? p.size * p.rate
   const monthly = Math.round(total * (1 - Math.min(Math.max(down, 0), 100) / 100) / Math.max(months, 1))
   const h = 'mb-4 mt-12 text-2xl font-extrabold'
-  return (<main className="mx-auto max-w-site px-4 py-8">
+  return (<main className="mx-auto max-w-6xl px-4 py-8">
     <h1 className="text-3xl font-extrabold text-brand">{p.name}</h1>
     <p className="mb-4">{p.location}. {p.status}, handover {p.handover}.</p>
     <Cover src={gallery[shot]} alt={p.name} className="h-72 rounded-xl md:h-[30rem]" />

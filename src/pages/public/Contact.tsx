@@ -15,7 +15,7 @@ export default function Contact() {
   ] as const
   return (<>
     <PageHero title="Contact us" text="Ask about a unit, a payment plan or a joint venture." src={interiors[1]} />
-    <section className="mx-auto grid max-w-site gap-12 px-4 py-20 lg:grid-cols-[1fr_1.2fr]">
+    <section className="mx-auto grid max-w-6xl gap-12 px-4 py-20 lg:grid-cols-[1fr_1.2fr]">
       <div className="divide-y divide-slate-300/60">
         {rows.map(([Icon, label, value, href]) => <a key={label} href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noreferrer" className="flex gap-4 py-6 hover:text-brand">
           <Icon className="text-growth" /><span><span className="block text-sm text-slate-500">{label}</span><b className="text-lg">{value}</b></span>

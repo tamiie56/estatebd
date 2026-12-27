@@ -12,13 +12,13 @@ export default function Ongoing() {
   const list = useProjects().filter(p => p.status !== 'Ready')
   return (<>
     <PageHero title="Under construction" text="Follow the progress of ongoing projects and see what is coming next." src={landPhoto} />
-    <section className="mx-auto max-w-site space-y-8 px-4 py-16">
+    <section className="mx-auto max-w-6xl space-y-8 px-4 py-16">
       {!list.length && <p>No ongoing projects right now.</p>}
       {list.map(p => {
         const last = state.siteUpdates.filter(s => s.projectId === p.id).sort((a, b) => b.date.localeCompare(a.date))[0]
         const done = last?.progress ?? 0
         return (<article key={p.id} className="grid overflow-hidden rounded-2xl border bg-white md:grid-cols-[1fr_1.3fr]">
-          <Cover src={exteriors[p.i % exteriors.length]} alt={p.name} className="h-64 md:h-full" />
+          <div className="relative min-h-[16rem]"><Cover src={exteriors[p.i % exteriors.length]} alt={p.name} className="absolute inset-0 h-full" /></div>
           <div className="p-6 sm:p-8">
             <p className="text-sm font-semibold text-growth">{p.status}</p>
             <h2 className="text-2xl font-bold">{p.name}</h2>
