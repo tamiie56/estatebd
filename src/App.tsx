@@ -5,6 +5,8 @@ import DashboardLayout from './layouts/DashboardLayout'
 import RoleSwitcher from './components/RoleSwitcher'
 import Home from './pages/public/Home'
 import ProjectDetails from './pages/public/ProjectDetails'
+import Landowner from './pages/public/Landowner'
+import PublicLayout from './components/public/PublicLayout'
 import Auth from './pages/public/Auth'
 import Admin from './pages/admin'
 import Sales from './pages/sales'
@@ -17,8 +19,11 @@ export default function App() {
   const { user } = useEstate()
   return (<>
     <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/projects/:id" element={<ProjectDetails />} />
+      <Route element={<PublicLayout />}>
+        <Route path="/" element={<Home />} />
+        <Route path="/projects/:id" element={<ProjectDetails />} />
+        <Route path="/landowner" element={<Landowner />} />
+      </Route>
       <Route path="/auth" element={<Auth />} />
       {panels.map(([role, Page]) => <Route key={role} path={`${home[role as Role]}/*`}
         element={user?.role === role ? <DashboardLayout><Page /></DashboardLayout> : <Navigate to={user ? home[user.role] : '/auth'} replace />} />)}

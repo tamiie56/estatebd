@@ -3,7 +3,10 @@ import { seed, EstateData, Role, User } from '../data/seed'
 const KEY = 'estatebd:v1'
 type State = EstateData & { sessionId: string | null }
 const load = (): State => {
-  try { const raw = localStorage.getItem(KEY); if (raw) return JSON.parse(raw) } catch { /* use seed */ }
+  try { const raw = localStorage.getItem(KEY); if (raw) {
+      const d = JSON.parse(raw) as State
+      return { ...d, projects: d.projects.map(p => ({ ...seed.projects.find(x => x.id === p.id)!, ...p })) }
+    } } catch { /* use seed */ }
   return { ...seed, sessionId: null }
 }
 const log = (s: State, user: string, action: string): State =>
@@ -28,6 +31,11 @@ function useStore() {
       return u
     },
     switchRole(role: Role) { const u = state.users.find(x => x.role === role); if (u) start(u, 'Demo role switch') },
+    addLead(lead: { name: string; phone: string; interest: string; type: string; unit?: string; note?: string; budget?: number }) {
+      if (lead.unit && state.units.find(x => x.id === lead.unit)?.status !== 'AVAILABLE') return false
+      setState(s => log({ ...s, leads: [{ budget: 0, ...lead, stage: 'New' }, ...s.leads] }, lead.name, lead.type))
+      return true
+    },
     logout() { setState(s => ({ ...s, sessionId: null })) },
     reset() { setState({ ...seed, sessionId: null }) },
   }

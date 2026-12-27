@@ -3,9 +3,9 @@ export type UnitStatus = 'AVAILABLE'|'TEMP_LOCKED'|'BOOKED'|'SOLD'|'LANDOWNER_SH
 export interface User { id:string; name:string; email:string; password:string; role:Role }
 export interface Unit { id:string; projectId:string; tower:string; floor:number; size:number; bedrooms:number; facing:string; pricePerSqft:number; parking:number; status:UnitStatus }
 const projects = [
-  { id:'p1', name:'Meghna Residential Tower', type:'Residential Tower', location:'Bashundhara R/A, Dhaka', towers:['A','B'], floors:8, rate:9500, size:1450, beds:3 },
-  { id:'p2', name:'Gulshan Lakeview Condo', type:'Luxury Condo', location:'Gulshan 2, Dhaka', towers:['A'], floors:10, rate:22000, size:2800, beds:4 },
-  { id:'p3', name:'Agrabad Trade Plaza', type:'Commercial Plaza', location:'Agrabad, Chattogram', towers:['A'], floors:9, rate:14000, size:1200, beds:0 },
+  { id:'p1', name:'Meghna Residential Tower', type:'Residential Tower', location:'Bashundhara R/A, Dhaka', towers:['A','B'], floors:8, rate:9500, size:1450, beds:3, category:'Residential', status:'Ongoing', handover:2028 },
+  { id:'p2', name:'Gulshan Lakeview Condo', type:'Luxury Condo', location:'Gulshan 2, Dhaka', towers:['A'], floors:10, rate:22000, size:2800, beds:4, category:'Residential', status:'Ready', handover:2026 },
+  { id:'p3', name:'Agrabad Trade Plaza', type:'Commercial Plaza', location:'Agrabad, Chattogram', towers:['A'], floors:9, rate:14000, size:1200, beds:0, category:'Commercial', status:'Upcoming', handover:2030 },
 ]
 const cycle: UnitStatus[] = ['AVAILABLE','SOLD','AVAILABLE','BOOKED','LANDOWNER_SHARE','AVAILABLE','TEMP_LOCKED']
 const units: Unit[] = projects.flatMap(p => p.towers.flatMap(tower => Array.from({length:p.floors}, (_,f) =>

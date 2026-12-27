@@ -1,7 +1,7 @@
 import { bdt } from '../context/EstateContext'
 const money = /amount|total|budget|spent|rent|charge|money|price/i
 export default function DataTable({ title, rows }: { title: string; rows: object[] }) {
-  const cols = rows.length ? Object.keys(rows[0]).filter(c => c !== 'password') : []
+  const cols = [...new Set(rows.flatMap(r => Object.keys(r)))].filter(c => c !== 'password')
   return (<section className="mb-8">
     <h2 className="mb-2 text-lg font-bold">{title}</h2>
     <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
@@ -10,7 +10,7 @@ export default function DataTable({ title, rows }: { title: string; rows: object
         <thead className="bg-brand/5"><tr>{cols.map(c => <th key={c} className="px-3 py-2 capitalize">{c.replace(/([A-Z])/g, ' $1')}</th>)}</tr></thead>
         <tbody>{rows.map((r, i) => <tr key={i} className="border-t">{cols.map(c => {
           const v = (r as Record<string, unknown>)[c]
-          return <td key={c} className="whitespace-nowrap px-3 py-2">{typeof v === 'number' && money.test(c) ? bdt(v) : String(v)}</td>
+          return <td key={c} className="whitespace-nowrap px-3 py-2">{typeof v === 'number' && money.test(c) ? bdt(v) : String(v ?? '—')}</td>
         })}</tr>)}</tbody>
       </table>}
     </div>

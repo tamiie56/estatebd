@@ -1,0 +1,43 @@
+import { useEffect, useState } from 'react'
+import { Link, Outlet, useLocation } from 'react-router-dom'
+import { Menu } from 'lucide-react'
+import { useEstate, home } from '../../context/EstateContext'
+const links = [['Home','/'],['Projects','/#projects'],['Ongoing','/?status=Ongoing#projects'],['Ready Flats','/?status=Ready#projects'],['Landowner/JV','/landowner'],['Contact','#contact']]
+export default function PublicLayout() {
+  const { user, logout } = useEstate()
+  const [open, setOpen] = useState(false)
+  const loc = useLocation()
+  useEffect(() => {
+    setOpen(false)
+    const el = loc.hash && document.getElementById(loc.hash.slice(1))
+    if (el) el.scrollIntoView({ behavior: 'smooth' }); else window.scrollTo(0, 0)
+  }, [loc.key])
+  return (<div className="bg-white">
+    <nav className="sticky top-0 z-40 border-b bg-white">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-2">
+        <Link to="/" className="mr-auto"><img src="/logo.png" alt="EstateBD" className="h-14" /></Link>
+        <button className="lg:hidden" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}><Menu /></button>
+        <div className={`${open ? 'flex' : 'hidden'} order-last w-full flex-col gap-4 text-sm font-semibold lg:order-none lg:mr-auto lg:flex lg:w-auto lg:flex-row`}>
+          {links.map(([l, to]) => <Link key={l} to={to.startsWith('#') ? loc.pathname + loc.search + to : to} className="hover:text-brand">{l}</Link>)}
+        </div>
+        {user ? <details key={loc.key} className="relative text-sm">
+          <summary className="cursor-pointer font-semibold">{user.name}</summary>
+          <div className="absolute right-0 mt-2 w-40 rounded-md border bg-white p-3 shadow-lg">
+            <Link to={home[user.role]} className="block pb-2">My dashboard</Link>
+            <button onClick={logout}>Sign out</button>
+          </div>
+        </details> : <Link to="/auth" className="text-sm font-semibold text-brand">Sign In</Link>}
+        <Link to="/#visit" className="btn text-sm">Book a Visit</Link>
+      </div>
+    </nav>
+    <Outlet />
+    <footer id="contact" className="bg-night px-4 pb-24 pt-12 text-sm text-slate-300">
+      <div className="mx-auto grid max-w-6xl gap-8 sm:grid-cols-3">
+        <div><p className="text-xl font-extrabold text-white">Estate<span className="text-growth">BD</span></p><p>Find • Manage • Own</p></div>
+        <div className="flex flex-col gap-2"><b className="text-white">Explore</b>{links.slice(1, 5).map(([l, to]) => <Link key={l} to={to}>{l}</Link>)}</div>
+        <address className="flex flex-col gap-2 not-italic"><b className="text-white">Contact (demo details)</b><span>Bashundhara R/A, Dhaka</span><span>+880 1700-000000</span><span>hello@estatebd.com</span></address>
+      </div>
+      <p className="mx-auto mt-8 flex max-w-6xl justify-between border-t border-white/10 pt-4 text-slate-500"><span>© 2026 EstateBD</span><Link to="/auth">Staff Portal</Link></p>
+    </footer>
+  </div>)
+}
