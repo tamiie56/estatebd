@@ -105,14 +105,14 @@ export default function Home() {
       </ol>
     </div></section>
 
-    <section className="mx-auto max-w-[clamp(min(100%,72rem),84%,80rem)] px-4 pt-24">
+    <section className="mx-auto max-w-[clamp(min(100%,72rem),84%,80rem)] px-4 py-24">
       <div className="grid overflow-hidden rounded-3xl bg-[#10331a] text-white lg:grid-cols-[1.2fr_1fr]">
         <div className="p-8 sm:p-14">
           <h2 className={h2}>Own land? Build it with us</h2>
           <p className="mt-4 max-w-lg text-lg text-white/85">Share your plot details and we will discuss a joint venture based on your land documents.</p>
           <ul className="mt-8 space-y-4">
             {[['You bring', 'the land and its documents'], ['We handle', 'design, approval and construction'], ['You receive', 'your agreed share of the building']].map(([a, b]) =>
-              <li key={a} className="flex items-center gap-3"><span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-growth"><Check size={16} /></span><span><b>{a}</b> {b}</span></li>)}
+              <li key={a} className="flex items-center gap-3"><Check size={20} className="shrink-0 text-growth" /><span><b>{a}</b> {b}</span></li>)}
           </ul>
           <Link to="/landowner" className="mt-10 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-slate-900"><LandPlot size={18} />Send land details</Link>
         </div>
@@ -120,14 +120,16 @@ export default function Home() {
       </div>
     </section>
 
+    <div className="bg-ice py-4">
     <Faq wide items={[
       ['Can I visit before booking?', 'Yes. Send a visit request and the sales team will fix a time at the project site.'],
       ['Can I pay in installments?', 'Yes. Booking money and down payment come first, then the rest follows a schedule shown in your client portal.'],
       ['What is included in the price?', 'The listed starting price includes the flat, utility connection and parking. Registration costs are separate.'],
       ['How do I check which units are free?', 'Open any project page. The unit grid shows available, booked and sold units.'],
     ]} />
+    </div>
 
-    <section className="mx-auto max-w-[clamp(min(100%,72rem),84%,80rem)] px-4 pb-24">
+    <section className="mx-auto max-w-[clamp(min(100%,72rem),84%,80rem)] px-4 py-24">
       <div className="relative flex min-h-[30rem] items-end overflow-hidden rounded-3xl bg-night p-4 sm:p-8 lg:items-center lg:justify-end">
         <Cover src={visitPhoto} className="absolute inset-0 h-full" />
         <div className="relative w-full max-w-md rounded-3xl bg-white p-8 text-ink shadow-2xl">

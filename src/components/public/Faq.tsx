@@ -11,8 +11,8 @@ export default function Faq({ title = 'Common questions', items, wide }: { title
       <Link to="/contact" className="mt-4 self-start rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-slate-900">Send a message</Link>
     </div>
     <div className="space-y-3">
-      {items.map(([q, a], i) => <details key={q} open={i === 0} className="group rounded-2xl border bg-white px-6 py-5 open:border-growth">
-        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold [&::-webkit-details-marker]:hidden">{q}<span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-growth/15 text-growth transition-transform group-open:rotate-45"><Plus size={18} /></span></summary>
+      {items.map(([q, a], i) => <details key={q} open={i === 0} className="group rounded-2xl border bg-white px-6 py-5">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold [&::-webkit-details-marker]:hidden">{q}<span aria-hidden className="shrink-0 text-slate-500 transition-transform group-open:rotate-45"><Plus size={20} /></span></summary>
         <p className="mt-3 max-w-prose text-slate-600">{a}</p>
       </details>)}
     </div>
