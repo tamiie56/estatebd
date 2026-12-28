@@ -70,3 +70,11 @@ html:lang(bn) .site header h1 { font-size: 2rem; }
 .dark .site nav.solid { background: #0f172ae6; color: #e2e8f0; }
 .site #visit .field { border-radius: 12px; padding: 12px 14px; }
 .site #visit .btn { border-radius: 9999px; padding: 12px; }
+
+/* phones only: tighter space between sections */
+@media (max-width: 639px) {
+  .site section:is(.py-24, .py-20, .py-16, .py-14) { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+  .site section.pt-24 { padding-top: 2.5rem; }
+  .site section:is(.pb-24, .pb-20) { padding-bottom: 2.5rem; }
+  .site div.bg-ice.py-4 { padding-top: 0; padding-bottom: 0; }
+}
