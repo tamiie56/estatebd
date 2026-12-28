@@ -66,11 +66,11 @@ export default function PublicLayout() {
       </div>
     </div>}
     <Outlet />
-    {<div className="no-print fixed bottom-4 left-4 z-50 flex flex-col items-start gap-2">
+    {<div className="no-print fixed bottom-4 left-4 z-50 flex flex-col items-start gap-2 max-sm:static max-sm:bg-night max-sm:px-4 max-sm:pt-8">
       {help && <div className="flex flex-col rounded-lg border bg-white p-2 text-sm shadow-xl">{[['Search Ready Flats','/ready-flats'],['EMI Calculator','/projects/p1#emi'],['Book a Site Visit','/book-visit'],['Landowner / JV Inquiry','/landowner'],['Contact Sales','/contact']].map(([l, to]) => <Link key={l} to={to} onClick={() => setHelp(false)} className="rounded px-3 py-2 hover:bg-brand/10">{t(l)}</Link>)}</div>}
       <button className="btn shadow-lg" aria-expanded={help} onClick={() => setHelp(!help)}>{t('Quick help')}</button>
     </div>}
-    <footer className="bg-night pb-24 pt-12 text-sm text-slate-300">
+    <footer className="bg-night pb-24 pt-12 text-sm text-slate-300 max-sm:pb-10 max-sm:pt-8">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:grid-cols-3">
         <div><p className="flex items-center gap-2 text-xl font-extrabold text-white"><img src="/logo-mark-light.png" alt="" className="h-9" /><span>Estate<span className="text-growth">BD</span></span></p><p className="mt-2">Find, manage and own.</p></div>
         <div className="flex flex-col gap-2"><b className="text-white">Explore</b>{links.slice(1).map(([l, to]) => <Link key={l} to={to}>{l}</Link>)}</div>
