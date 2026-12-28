@@ -71,10 +71,10 @@ export default function PublicLayout() {
       <button className="btn shadow-lg" aria-expanded={help} onClick={() => setHelp(!help)}>{t('Quick help')}</button>
     </div>}
     <footer className="bg-night pb-24 pt-12 text-sm text-slate-300 max-sm:pb-10 max-sm:pt-8">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:grid-cols-3">
-        <div><p className="flex items-center gap-2 text-xl font-extrabold text-white"><img src="/logo-mark-light.png" alt="" className="h-9" /><span>Estate<span className="text-growth">BD</span></span></p><p className="mt-2">Find, manage and own.</p></div>
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 max-sm:grid-cols-2 max-sm:gap-x-4 sm:grid-cols-3">
+        <div className="max-sm:col-span-2"><p className="flex items-center gap-2 text-xl font-extrabold text-white"><img src="/logo-mark-light.png" alt="" className="h-9" /><span>Estate<span className="text-growth">BD</span></span></p><p className="mt-2">Find, manage and own.</p></div>
         <div className="flex flex-col gap-2"><b className="text-white">Explore</b>{links.slice(1).map(([l, to]) => <Link key={l} to={to}>{l}</Link>)}</div>
-        <address className="flex flex-col gap-2 not-italic"><b className="text-white">Contact</b><span>{company.address}</span><span>{company.phone}</span><span>{company.email}</span></address>
+        <address className="flex min-w-0 flex-col gap-2 not-italic [overflow-wrap:anywhere]"><b className="text-white">Contact</b><span>{company.address}</span><span>{company.phone}</span><span>{company.email}</span></address>
       </div>
       <p className="mx-auto mt-8 flex max-w-6xl justify-between border-t border-white/10 px-4 pt-4 text-slate-500"><span>© 2026 EstateBD</span><Link to="/auth">Staff Portal</Link></p>
     </footer>
