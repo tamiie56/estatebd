@@ -2,7 +2,7 @@ import { useT } from '../../prefs'
 import PrefsMenu from './PrefsMenu'
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { Menu, UserRound } from 'lucide-react'
+import { Menu, UserRound, X } from 'lucide-react'
 import { useEstate, home } from '../../context/EstateContext'
 const links = [['Home','/'],['Projects','/projects'],['Ongoing','/ongoing'],['Ready Flats','/ready-flats'],['Landowner/JV','/landowner'],['About','/about'],['Contact','/contact']]
 export default function PublicLayout() {
@@ -16,7 +16,7 @@ export default function PublicLayout() {
     return () => window.removeEventListener('scroll', f)
   }, [])
   const home_ = loc.pathname === '/'
-  const clear = home_ && !scrolled && !open
+  const clear = home_ && !scrolled
   const t = useT()
   const [help, setHelp] = useState(false)
   useEffect(() => {
@@ -25,11 +25,21 @@ export default function PublicLayout() {
     const el = loc.hash && document.getElementById(loc.hash.slice(1))
     if (el) el.scrollIntoView({ behavior: 'smooth' }); else window.scrollTo(0, 0)
   }, [loc.key])
+  useEffect(() => {
+    if (!open) return
+    const esc = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    // close the popup if the screen becomes wide enough for the full menu
+    const wide = window.matchMedia('(min-width: 1280px)')
+    const widen = () => wide.matches && setOpen(false)
+    document.addEventListener('keydown', esc); wide.addEventListener('change', widen)
+    document.body.style.overflow = 'hidden'
+    return () => { document.removeEventListener('keydown', esc); wide.removeEventListener('change', widen); document.body.style.overflow = '' }
+  }, [open])
   return (<div className="site bg-white">
     <nav className={`${home_ ? 'fixed inset-x-0' : 'sticky'} top-0 z-40 border-b transition-colors ${clear ? 'border-white/15 text-white' : 'solid border-slate-200 bg-white/90 backdrop-blur'}`}>
       <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-1.5 px-4 py-3 sm:gap-x-3 xl:flex-nowrap">
         <Link to="/" className="mr-auto flex items-center gap-2 text-lg sm:text-xl font-extrabold"><img src={clear ? '/logo-mark-light.png' : '/logo-mark.png'} alt="" className="h-7 sm:h-9 [.dark_&]:hidden" /><img src="/logo-mark-light.png" alt="" className="hidden h-7 sm:h-9 [.dark_&]:block" /><span>Estate<span className="text-growth">BD</span></span></Link>
-        <div className={`${open ? 'flex' : 'hidden'} order-last w-full flex-col gap-4 py-4 text-sm font-semibold xl:order-none xl:mr-auto xl:flex xl:w-auto xl:flex-row xl:gap-5 xl:py-0`}>
+        <div className="mr-auto hidden flex-row gap-5 text-sm font-semibold xl:flex">
           {links.map(([l, to]) => <NavLink key={l} to={to} end={to === '/'} className={({ isActive }) => `border-b-2 py-1 hover:border-growth/60 xl:whitespace-nowrap ${isActive ? 'border-growth' : 'border-transparent'}`}>{t(l)}</NavLink>)}
         </div>
         <PrefsMenu />
@@ -42,10 +52,19 @@ export default function PublicLayout() {
           </div>
         </details> : <Link to="/auth" aria-label={t('Sign In')} title={t('Sign In')} className="grid h-9 w-9 place-items-center rounded-full hover:bg-slate-400/20"><UserRound size={19} /></Link>}
         <Link to="/book-visit" className={`hidden shrink-0 whitespace-nowrap rounded-full px-5 py-2 text-sm font-semibold sm:block ${clear ? 'bg-white text-slate-900' : 'bg-brand text-white'}`}>{t('Book a Visit')}</Link>
-        <button className="grid h-9 w-9 place-items-center xl:hidden" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}><Menu /></button>
-        {open && <Link to="/book-visit" className="order-last w-full pb-2 text-sm font-semibold underline sm:hidden">{t('Book a Visit')}</Link>}
+        <button className="grid h-9 w-9 place-items-center xl:hidden" aria-label="Menu" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(true)}><Menu /></button>
       </div>
     </nav>
+    {open && <div className="fixed inset-0 z-[60] grid place-items-center bg-night/70 p-4 xl:hidden" onClick={() => setOpen(false)}>
+      <div role="dialog" aria-modal="true" aria-label="Menu" className="max-h-full w-full max-w-sm overflow-y-auto rounded-3xl bg-white p-5 text-ink shadow-2xl" onClick={e => e.stopPropagation()}>
+        <div className="mb-3 flex items-center justify-between">
+          <span className="text-lg font-extrabold">Estate<span className="text-growth">BD</span></span>
+          <button autoFocus aria-label="Close menu" className="grid h-9 w-9 place-items-center rounded-full border" onClick={() => setOpen(false)}><X size={18} /></button>
+        </div>
+        {links.map(([l, to]) => <NavLink key={l} to={to} end={to === '/'} onClick={() => setOpen(false)} className={({ isActive }) => `block rounded-xl px-4 py-3 font-semibold ${isActive ? 'bg-brand text-white' : ''}`}>{t(l)}</NavLink>)}
+        <Link to="/book-visit" onClick={() => setOpen(false)} className="btn mt-3 block rounded-full py-3 text-center">{t('Book a Visit')}</Link>
+      </div>
+    </div>}
     <Outlet />
     {<div className="no-print fixed bottom-4 left-4 z-50 flex flex-col items-start gap-2">
       {help && <div className="flex flex-col rounded-lg border bg-white p-2 text-sm shadow-xl">{[['Search Ready Flats','/ready-flats'],['EMI Calculator','/projects/p1#emi'],['Book a Site Visit','/book-visit'],['Landowner / JV Inquiry','/landowner'],['Contact Sales','/contact']].map(([l, to]) => <Link key={l} to={to} onClick={() => setHelp(false)} className="rounded px-3 py-2 hover:bg-brand/10">{t(l)}</Link>)}</div>}

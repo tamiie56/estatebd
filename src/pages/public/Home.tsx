@@ -29,9 +29,9 @@ export default function Home() {
   const t = useT()
   const list = useProjects()
   return (<>
-    <header className="relative flex min-h-screen flex-col justify-end bg-night text-white supports-[height:100svh]:min-h-[100svh]">
+    <header className="relative flex min-h-screen flex-col justify-end max-sm:justify-start bg-night text-white supports-[height:100svh]:min-h-[100svh]">
       <HeroVideo />
-      <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} className="relative mx-auto w-full max-w-6xl px-4 pb-12 pt-36">
+      <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} className="relative mx-auto w-full max-w-6xl px-4 pb-12 pt-36 max-sm:pt-24">
         <h1 className="max-w-3xl text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">{t('Homes and workplaces, built to be handed over')}</h1>
         <p className="mt-5 max-w-xl text-lg text-white/80">{t('Explore our projects in Dhaka and Chattogram.')}</p>
         <SearchBar className="mt-8" />
