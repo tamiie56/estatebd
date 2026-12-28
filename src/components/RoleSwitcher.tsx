@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate, useLocation } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { Users } from 'lucide-react'
 import { useEstate } from '../context/EstateContext'
 import { home } from '../lib/format'
@@ -8,12 +8,6 @@ export default function RoleSwitcher() {
   const [open, setOpen] = useState(false)
   const { switchRole, reset, user } = useEstate()
   const nav = useNavigate()
-  const { pathname } = useLocation()
-  if (
-    ['/', '/landowner', '/ongoing', '/ready-flats', '/about', '/contact', '/book-visit'].includes(pathname) ||
-    pathname.startsWith('/projects')
-  )
-    return null
   return (
     <div className="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-2">
       {open && (

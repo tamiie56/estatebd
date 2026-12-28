@@ -202,7 +202,7 @@ export default function PublicLayout() {
           </button>
         </div>
       }
-      <footer className="bg-night pb-24 pt-12 text-sm text-slate-300 max-sm:pb-10 max-sm:pt-8">
+      <footer className="bg-night pb-24 pt-12 text-sm text-slate-300 max-sm:pb-24 max-sm:pt-8">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 max-sm:grid-cols-2 max-sm:gap-x-4 sm:grid-cols-3">
           <div className="max-sm:col-span-2">
             <p className="flex items-center gap-2 text-xl font-extrabold text-white">
