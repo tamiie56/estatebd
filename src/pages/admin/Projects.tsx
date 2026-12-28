@@ -8,11 +8,11 @@ import { Unit, UnitStatus } from '../../data/seed'
 import DataTable from '../../components/DataTable'
 import Form, { Field } from '../../components/Form'
 const colors: Record<UnitStatus, string> = {
-  AVAILABLE: 'bg-growth/25',
-  TEMP_LOCKED: 'bg-orange-200',
-  BOOKED: 'bg-amber-300',
-  SOLD: 'bg-slate-300',
-  LANDOWNER_SHARE: 'bg-violet-200',
+  AVAILABLE: 'bg-green-700 text-white',
+  TEMP_LOCKED: 'bg-orange-600 text-white',
+  BOOKED: 'bg-yellow-700 text-white',
+  SOLD: 'bg-slate-600 text-white',
+  LANDOWNER_SHARE: 'bg-violet-700 text-white',
 }
 const projectFields: Field[] = [
   ['name', 'Name'],
@@ -114,7 +114,7 @@ export default function Projects() {
                       key={u.id}
                       onClick={() => setUid(u.id)}
                       title={u.status}
-                      className={`w-20 shrink-0 rounded p-2 text-xs ${colors[u.status]} ${uid === u.id ? 'ring-2 ring-brand' : ''}`}
+                      className={`w-20 shrink-0 rounded p-2 text-xs ${colors[u.status]} ${uid === u.id ? 'ring-2 ring-brand ring-offset-2' : ''}`}
                     >
                       {code(u)}
                     </button>
