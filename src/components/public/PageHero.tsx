@@ -5,7 +5,7 @@ const starts: Record<string, number> = { '/projects': 0.12, '/ongoing': 0.25, '/
 export default function PageHero({ title, text, src }: { title: string; text: string; src: string }) {
   const { pathname } = useLocation()
   return (<header className="relative overflow-hidden bg-night text-white">
-    <HeroVideo poster={src} start={starts[pathname] ?? 0} button="bottom-4" />
+    <HeroVideo key={pathname} file={`/videos${pathname}.mp4`} poster={src} start={starts[pathname] ?? 0} button="bottom-4" />
     <div className="absolute inset-0 bg-gradient-to-r from-night/80 via-night/40 to-transparent" />
     <div className="relative mx-auto max-w-6xl px-4 py-20 sm:py-28">
       <h1 className="max-w-2xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl">{title}</h1>
