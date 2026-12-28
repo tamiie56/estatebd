@@ -15,7 +15,7 @@ export default function Auth() {
   }
   return (<div className="grid min-h-screen place-items-center p-4">
     <div className="w-full max-w-sm rounded-xl border bg-white p-6 shadow-lg">
-      <Link to="/"><img src="/logo.png" alt="EstateBD" className="mx-auto h-28" /></Link>
+      <Link to="/"><img src="/logo.png" alt="EstateBD" className="mx-auto h-28 [.dark_&]:hidden" /><img src="/logo-light.png" alt="EstateBD logo" className="mx-auto hidden h-28 [.dark_&]:block" /></Link>
       <div className="my-4 grid grid-cols-2 border-b">
         {[false, true].map(v => <button key={String(v)} onClick={() => { setUp(v); setError('') }}
           className={`py-2 font-semibold ${up === v ? 'border-b-2 border-growth text-brand' : 'text-slate-500'}`}>{v ? 'Sign up' : 'Sign in'}</button>)}

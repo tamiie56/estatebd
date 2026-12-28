@@ -92,7 +92,7 @@ export default function Home() {
       </div>
     </section>
 
-    <section className="bg-night py-24 text-white"><div className="mx-auto max-w-[clamp(min(100%,72rem),84%,80rem)] px-4">
+    <section className="bg-night py-24 text-white max-sm:mx-4 max-sm:rounded-3xl"><div className="mx-auto max-w-[clamp(min(100%,72rem),84%,80rem)] px-4">
       <h2 className={h2}>From first visit to your keys</h2>
       <ol className="mt-14 grid gap-10 max-sm:mt-8 max-sm:gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
         {steps.map(([Icon, title, text], i) => <li key={title} className="relative max-sm:flex max-sm:gap-4">
