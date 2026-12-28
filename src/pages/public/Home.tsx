@@ -94,29 +94,32 @@ export default function Home() {
 
     <section className="bg-night py-24 text-white"><div className="mx-auto max-w-[clamp(min(100%,72rem),84%,80rem)] px-4">
       <h2 className={h2}>From first visit to your keys</h2>
-      <ol className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-        {steps.map(([Icon, title, text], i) => <li key={title} className="relative">
+      <ol className="mt-14 grid gap-10 max-sm:mt-8 max-sm:gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+        {steps.map(([Icon, title, text], i) => <li key={title} className="relative max-sm:flex max-sm:gap-4">
+          {i < 3 && <span aria-hidden className="absolute -bottom-6 left-[1.375rem] top-11 border-l border-white/20 sm:hidden" />}
           {i < 3 && <span aria-hidden className="absolute left-20 right-0 top-8 hidden border-t-2 border-dashed border-white/20 lg:block" />}
-          <span className="grid h-16 w-16 place-items-center rounded-2xl bg-growth"><Icon size={28} /></span>
-          <p className="mt-6 text-sm text-white/60">Step {i + 1}</p>
-          <h3 className="mt-1 text-2xl font-bold">{title}</h3>
-          <p className="mt-2 max-w-xs text-white/75">{text}</p>
+          <span className="grid h-16 w-16 place-items-center rounded-2xl bg-growth max-sm:h-11 max-sm:w-11 max-sm:shrink-0 max-sm:rounded-xl max-sm:[&>svg]:h-5 max-sm:[&>svg]:w-5"><Icon size={28} /></span>
+          <div>
+          <p className="mt-6 text-sm text-white/60 max-sm:mt-0 max-sm:text-xs">Step {i + 1}</p>
+          <h3 className="mt-1 text-2xl font-bold max-sm:mt-0 max-sm:text-lg">{title}</h3>
+          <p className="mt-2 max-w-xs text-white/75 max-sm:mt-1 max-sm:text-sm">{text}</p>
+          </div>
         </li>)}
       </ol>
     </div></section>
 
     <section className="mx-auto max-w-[clamp(min(100%,72rem),84%,80rem)] px-4 py-24">
       <div className="grid overflow-hidden rounded-3xl bg-[#10331a] text-white lg:grid-cols-[1.2fr_1fr]">
-        <div className="p-8 sm:p-14">
-          <h2 className={h2}>Own land? Build it with us</h2>
-          <p className="mt-4 max-w-lg text-lg text-white/85">Share your plot details and we will discuss a joint venture based on your land documents.</p>
-          <ul className="mt-8 space-y-4">
+        <div className="p-8 max-sm:p-6 sm:p-14">
+          <h2 className={`${h2} max-sm:text-2xl`}>Own land? Build it with us</h2>
+          <p className="mt-4 max-w-lg text-lg text-white/85 max-sm:mt-2 max-sm:text-sm">Share your plot details and we will discuss a joint venture based on your land documents.</p>
+          <ul className="mt-8 space-y-4 max-sm:mt-4 max-sm:space-y-2 max-sm:text-sm">
             {[['You bring', 'the land and its documents'], ['We handle', 'design, approval and construction'], ['You receive', 'your agreed share of the building']].map(([a, b]) =>
               <li key={a} className="flex items-center gap-3"><Check size={20} className="shrink-0 text-growth" /><span><b>{a}</b> {b}</span></li>)}
           </ul>
-          <Link to="/landowner" className="mt-10 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-slate-900"><LandPlot size={18} />Send land details</Link>
+          <Link to="/landowner" className="mt-10 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-slate-900 max-sm:mt-5 max-sm:flex max-sm:justify-center"><LandPlot size={18} />Send land details</Link>
         </div>
-        <div className="relative min-h-[16rem]"><Cover src={landPhoto} className="absolute inset-0 h-full" /></div>
+        <div className="relative min-h-[16rem] max-sm:order-first max-sm:h-36 max-sm:min-h-0"><Cover src={landPhoto} className="absolute inset-0 h-full" /></div>
       </div>
     </section>
 
